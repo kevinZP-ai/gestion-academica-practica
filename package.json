@@ -1,0 +1,23 @@
+{
+  "name": "gestion-academica-practica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicación de cliente para la gestión académica de un centro de formación, construida con HTML, CSS y JavaScript estándar sobre una API REST simulada con json-server.",
+  "scripts": {
+    "start": "json-server --watch db.json --port 3000 --static public",
+    "api": "json-server --watch db.json --port 3000",
+    "cliente": "json-server --watch db.json --port 3000 --static public"
+  },
+  "keywords": [
+    "sena",
+    "adso",
+    "json-server",
+    "rest",
+    "frontend"
+  ],
+  "author": "Kevin Zúñiga",
+  "license": "MIT",
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}
