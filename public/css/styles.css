@@ -985,3 +985,878 @@ body::-webkit-scrollbar-track {
   font-size: 12px;
   color: var(--tinta-tenue);
 }
+
+/* ---------- 10. Oferta académica ---------- */
+.oferta {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px 32px 0;
+}
+
+.oferta--cargando {
+  padding: 30px 32px;
+  font-size: 13.5px;
+  color: var(--tinta-tenue);
+}
+
+.programa {
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  overflow: hidden;
+}
+
+.programa__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 20px;
+  background: var(--fondo);
+  border-bottom: 1px solid var(--linea-fuerte);
+}
+
+.programa__identidad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.programa__codigo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  padding: 6px 8px;
+  background: var(--verde);
+  border-radius: var(--radio-s);
+  color: #0f1f0b;
+  font-family: var(--fuente-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.programa__nombre {
+  font-size: 16px;
+  letter-spacing: -0.015em;
+}
+
+.programa__nivel {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--tinta-tenue);
+}
+
+.programa__datos {
+  display: flex;
+  gap: 26px;
+  flex: none;
+}
+
+.dato {
+  text-align: right;
+}
+
+.dato__valor {
+  display: block;
+  font-family: var(--fuente-display);
+  font-size: 19px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.dato__etiqueta {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+}
+
+.programa .tabla-envoltura {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.programa__vacio {
+  padding: 24px 20px;
+  font-size: 13.5px;
+  color: var(--tinta-tenue);
+}
+
+.celda-horas {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.celda-horas strong {
+  font-weight: 700;
+}
+
+.curso__descripcion {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--tinta-tenue);
+}
+
+.celda-horas span {
+  display: block;
+  font-size: 12px;
+  color: var(--tinta-tenue);
+}
+
+/* ---------- 11. Matrícula ---------- */
+.matricula-disposicion {
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  padding: 24px 32px 0;
+}
+
+.hoja-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 22px 20px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+}
+
+.hoja-formulario h2,
+.matricula-historial h2 {
+  font-size: 18px;
+}
+
+.hoja-formulario__ayuda {
+  margin-top: -8px;
+  font-size: 12.5px;
+  color: var(--tinta-tenue);
+}
+
+.matricula-historial {
+  min-width: 0;
+}
+
+.matricula-historial h2 {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.matricula-historial .tabla-envoltura {
+  margin: 0;
+}
+
+/* ---------- 12. Notas ---------- */
+.nota {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--fuente-display);
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.nota__escala {
+  font-family: var(--fuente-texto);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--tinta-tenue);
+}
+
+.fila-baja {
+  background: #fbe8e4;
+}
+
+.fila-baja:hover {
+  background: #f8ddd8;
+}
+
+.fila-baja .nota {
+  color: var(--rojo);
+}
+
+.fila-baja .celda-observacion {
+  color: #7a1c15;
+}
+
+.etiqueta-baja {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid #e5b3ac;
+  border-radius: var(--radio-s);
+  background: #fff;
+  color: var(--rojo);
+  font-family: var(--fuente-texto);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+
+.celda-observacion {
+  color: var(--tinta-media);
+}
+
+/* ---------- 13. Protocolo ---------- */
+.protocolo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 24px 32px 0;
+}
+
+.prueba,
+.codigos {
+  padding: 22px 24px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+}
+
+.prueba h2,
+.codigos h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.prueba p {
+  font-size: 13.5px;
+  color: var(--tinta-media);
+  max-width: 46ch;
+}
+
+.prueba .btn {
+  margin-top: 16px;
+}
+
+.prueba__resultado {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--radio-m);
+  font-size: 13px;
+  color: var(--tinta-media);
+  background: var(--fondo);
+}
+
+.prueba__resultado:empty {
+  display: none;
+}
+
+.prueba__resultado[data-tipo="error"] {
+  background: var(--rojo-tenue);
+  border-color: #eec4be;
+  border-style: solid;
+  color: #7a1c15;
+}
+
+.prueba__resultado[data-tipo="error"] strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13.5px;
+}
+
+.prueba__resultado[data-tipo="ok"] {
+  background: var(--verde-tenue);
+  border-color: #c6e6ac;
+  border-style: solid;
+  color: var(--verde-profundo);
+}
+
+.codigos__lista {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.codigos__lista > div {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--linea);
+}
+
+.codigos__lista > div:first-child {
+  border-top: 0;
+}
+
+.codigos__lista dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--tinta-media);
+}
+
+.codigos__lista dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--tinta-tenue);
+}
+
+/* ---------- 14. Mensajes (toasts) ---------- */
+.mensajes {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.mensaje {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  background: var(--papel);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-m);
+  box-shadow: var(--sombra-toast);
+  pointer-events: auto;
+  animation: entrar-mensaje 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mensaje[data-tipo="exito"] {
+  border-color: #b9dda0;
+}
+
+.mensaje[data-tipo="error"] {
+  border-color: #e3b3ac;
+  background: #fffbfa;
+}
+
+.mensaje__texto {
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--tinta);
+}
+
+.mensaje__texto strong {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.mensaje__cerrar {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radio-s);
+  color: var(--tinta-tenue);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mensaje__cerrar:hover {
+  background: var(--fondo-alt);
+  color: var(--tinta);
+}
+
+@keyframes entrar-mensaje {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mensaje--saliendo {
+  animation: salir-mensaje 180ms ease-in both;
+}
+
+@keyframes salir-mensaje {
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- 15. Responsive ---------- */
+@media (max-width: 1180px) {
+  .barra,
+  .oferta,
+  .matricula-disposicion,
+  .protocolo {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .tabla-envoltura,
+  .panel-formulario,
+  .pie-tabla {
+    margin-left: 22px;
+    margin-right: 22px;
+  }
+
+  .protocolo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matricula-disposicion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  :root {
+    --riel: 0px;
+  }
+
+  .topbar {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .marca__texto span {
+    display: none;
+  }
+
+  .conexion #estado-api-texto {
+    display: none;
+  }
+
+  .btn--sello {
+    font-size: 12px;
+  }
+
+  .buscador input {
+    width: 210px;
+  }
+
+  .marco {
+    display: block;
+  }
+
+  .riel {
+    position: sticky;
+    top: var(--topbar);
+    z-index: 30;
+    display: block;
+    height: auto;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--linea);
+    overflow-x: auto;
+  }
+
+  .riel__nav {
+    flex-direction: row;
+    gap: 4px;
+    min-width: max-content;
+  }
+
+  .riel__item {
+    width: auto;
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .riel__item svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .registro {
+    display: none;
+  }
+
+  .rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .programa__cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .programa__datos {
+    gap: 22px;
+  }
+
+  .dato {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 14.5px;
+  }
+
+  .topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    height: auto;
+    padding: 10px 14px;
+  }
+
+  .topbar__acciones {
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .conexion #estado-api-texto {
+    display: inline;
+    font-size: 12px;
+  }
+
+  .btn--sello {
+    min-height: 30px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  /* La planilla de aprendices se lee como fichas en pantalla angosta. */
+  [data-vista-panel="aprendices"] .tabla {
+    min-width: 0;
+  }
+
+  /* Los encabezados dejan de verse pero siguen disponibles para lectores
+     de pantalla: cada ficha repite la etiqueta de su columna. */
+  [data-vista-panel="aprendices"] .tabla thead,
+  [data-vista-panel="notas"] .tabla thead,
+  [data-vista-panel="matricula"] .tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  #cuerpo-aprendices tr[data-id] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  #cuerpo-aprendices tr[data-id]:last-child {
+    border-bottom: 0;
+  }
+
+  #cuerpo-aprendices tr[data-id] td {
+    padding: 0;
+    border: 0;
+  }
+
+  #cuerpo-aprendices tr[data-id] td::before {
+    content: attr(data-etiqueta);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--tinta-tenue);
+  }
+
+  #cuerpo-aprendices td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #cuerpo-aprendices td:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  #cuerpo-aprendices td:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  #cuerpo-aprendices td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  #cuerpo-aprendices td:nth-child(5) {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+  }
+
+  #cuerpo-aprendices tr[data-id] td::before {
+    margin-bottom: 3px;
+  }
+
+  #cuerpo-aprendices td:nth-child(4)::before {
+    text-align: right;
+  }
+
+  #cuerpo-aprendices td:nth-child(5)::before {
+    display: none;
+  }
+
+  #cuerpo-aprendices td:nth-child(5) {
+    padding-bottom: 2px;
+  }
+
+  .fila-vacia td {
+    padding: 34px 16px;
+  }
+
+  /* Las calificaciones también se leen como fichas. */
+  [data-vista-panel="notas"] .tabla {
+    min-width: 0;
+  }
+
+  #cuerpo-notas tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  #cuerpo-notas tr:last-child {
+    border-bottom: 0;
+  }
+
+  #cuerpo-notas td {
+    padding: 0;
+    border: 0;
+  }
+
+  #cuerpo-notas td::before {
+    content: attr(data-etiqueta);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--tinta-tenue);
+  }
+
+  #cuerpo-notas td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  #cuerpo-notas td:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  #cuerpo-notas td:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  #cuerpo-notas td:nth-child(3)::before {
+    text-align: right;
+  }
+
+  #cuerpo-notas td:nth-child(4) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  #cuerpo-notas td:nth-child(5) {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  /* El historial de matrículas usa el mismo patrón de ficha. */
+  [data-vista-panel="matricula"] .tabla {
+    min-width: 0;
+  }
+
+  #cuerpo-matriculas tr:not(.fila-vacia) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  #cuerpo-matriculas tr:not(.fila-vacia):last-child {
+    border-bottom: 0;
+  }
+
+  #cuerpo-matriculas tr:not(.fila-vacia) td {
+    padding: 0;
+    border: 0;
+  }
+
+  #cuerpo-matriculas tr:not(.fila-vacia) td::before {
+    content: attr(data-etiqueta);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--tinta-tenue);
+  }
+
+  #cuerpo-matriculas tr:not(.fila-vacia) td:nth-child(1) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  #cuerpo-matriculas tr:not(.fila-vacia) td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #cuerpo-matriculas tr:not(.fila-vacia) td:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  #cuerpo-matriculas tr:not(.fila-vacia) td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: start;
+    text-align: right;
+  }
+
+  #cuerpo-matriculas tr:not(.fila-vacia) td:nth-child(4)::before {
+    text-align: right;
+  }
+
+  .barra {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 0;
+    padding: 18px 16px 16px;
+  }
+
+  .barra__acciones {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .buscador {
+    width: 100%;
+  }
+
+  .buscador input {
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .barra__acciones .btn {
+    flex: 1;
+  }
+
+  .oferta,
+  .matricula-disposicion,
+  .protocolo {
+    padding: 16px 16px 0;
+    gap: 16px;
+  }
+
+  .tabla-envoltura,
+  .panel-formulario,
+  .pie-tabla {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .tabla-envoltura {
+    margin-top: 16px;
+    border-radius: var(--radio-m);
+  }
+
+  .panel-formulario {
+    padding: 18px 16px;
+  }
+
+  .rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel-formulario__pie {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .panel-formulario__botones {
+    flex-direction: column-reverse;
+  }
+
+  .mensajes {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+
+  .codigos__lista > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .celda-acciones .btn--icono span {
+    display: none;
+  }
+
+  .celda-acciones .btn--icono {
+    padding: 7px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
