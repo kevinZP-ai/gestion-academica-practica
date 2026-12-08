@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión Académica · SENA</title>
+  <meta name="description" content="Aplicación de cliente para la gestión académica de aprendices, oferta, matrículas y calificaciones sobre una API REST simulada.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2339A900'/%3E%3Cpath d='M8 22V10h3.2l4.6 7.4V10H19v12h-3.2l-4.6-7.4V22H8Z' fill='%230F1F0B'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="marca">
+      <svg class="marca__sello" viewBox="0 0 40 40" role="img" aria-label="SENA">
+        <rect x="0.5" y="0.5" width="39" height="39" rx="8" fill="#0F1F0B"/>
+        <path d="M11 13h3M11 20h3M11 27h3" stroke="#39A900" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M18 13h11M18 20h11M18 27h7" stroke="#39A900" stroke-width="2.8" stroke-linecap="round" opacity=".5"/>
+      </svg>
+      <span class="marca__texto">
+        <strong>Gestión Académica</strong>
+        <span>Centro de Formación · ADSO</span>
+      </span>
+    </div>
+
+    <div class="topbar__acciones">
+      <p class="conexion" id="estado-api" data-estado="espera">
+        <span class="conexion__punto" aria-hidden="true"></span>
+        <span id="estado-api-texto">Conectando con la API…</span>
+      </p>
+      <button type="button" class="btn btn--sello" id="btn-probar-404">
+        Probar recurso inexistente
+      </button>
+    </div>
+  </header>
+
+  <div class="marco">
+    <aside class="riel">
+      <nav class="riel__nav" aria-label="Secciones de la aplicación">
+        <button type="button" class="riel__item" data-vista="aprendices" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="8" r="3.2"/><path d="M20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 5.2a3.2 3.2 0 0 1 0 5.6"/></svg>
+          <span>Aprendices</span>
+        </button>
+        <button type="button" class="riel__item" data-vista="oferta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5H10a2 2 0 0 1 2 2v12a1.8 1.8 0 0 0-1.8-1.7H5.5A1.5 1.5 0 0 1 4 15.8Z"/><path d="M20 6.5A1.5 1.5 0 0 0 18.5 5H14a2 2 0 0 0-2 2v12a1.8 1.8 0 0 1 1.8-1.7h4.7A1.5 1.5 0 0 0 20 15.8Z"/></svg>
+          <span>Oferta académica</span>
+        </button>
+        <button type="button" class="riel__item" data-vista="matricula">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.6 12 4.5l8 4.1-8 4.1Z"/><path d="M6.4 10.6v4.2c0 1.5 2.5 2.7 5.6 2.7s5.6-1.2 5.6-2.7v-4.2"/><path d="M20 8.6v5.2"/></svg>
+          <span>Matrícula</span>
+        </button>
+        <button type="button" class="riel__item" data-vista="notas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l4 4v12H6Z"/><path d="M15 4v4h4"/><path d="M9 12h7M9 16h4.5"/></svg>
+          <span>Historial de notas</span>
+        </button>
+        <button type="button" class="riel__item" data-vista="protocolo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5h3l2.2-6 3.2 9 2.6-7.5 1.8 4.5H20"/></svg>
+          <span>Protocolo HTTP</span>
+        </button>
+      </nav>
+
+      <section class="registro" aria-labelledby="registro-titulo">
+        <div class="registro__cabecera">
+          <h2 id="registro-titulo">Actividad reciente</h2>
+          <span class="registro__cuenta" id="registro-cuenta">0</span>
+        </div>
+        <ol class="registro__lista" id="registro-lista">
+          <li class="registro__vacio">Aún no hay peticiones registradas.</li>
+        </ol>
+      </section>
+    </aside>
+
+    <main class="contenido" id="contenido" tabindex="-1">
+      <!-- ============ APRENDICES ============ -->
+      <section class="vista" data-vista-panel="aprendices" aria-labelledby="titulo-aprendices">
+        <div class="barra">
+          <div class="barra__titulo">
+            <h1 id="titulo-aprendices">Aprendices</h1>
+            <p class="barra__resumen" id="resumen-aprendices">Cargando registros…</p>
+          </div>
+          <div class="barra__acciones">
+            <div class="buscador">
+              <label class="visualmente-oculto" for="busqueda-aprendices">Buscar aprendices por documento o nombre</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+              <input type="search" id="busqueda-aprendices" placeholder="Documento o nombre…" autocomplete="off">
+            </div>
+            <button type="button" class="btn btn--principal" id="btn-abrir-formulario" aria-expanded="false" aria-controls="panel-formulario">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Inscribir aprendiz
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-formulario" id="panel-formulario" hidden>
+          <form id="form-aprendiz" novalidate>
+            <div class="panel-formulario__cabecera">
+              <h2>Nuevo registro de aprendiz</h2>
+              <p>El documento se verifica contra la base de datos antes de enviar la petición.</p>
+            </div>
+            <div class="rejilla">
+              <div class="campo">
+                <label for="ap-documento">Documento</label>
+                <input type="text" id="ap-documento" name="documento" inputmode="numeric" autocomplete="off" required minlength="6" maxlength="12" placeholder="1001234567">
+                <p class="campo__error" id="error-documento" role="alert"></p>
+              </div>
+              <div class="campo">
+                <label for="ap-nombres">Nombres</label>
+                <input type="text" id="ap-nombres" name="nombres" autocomplete="given-name" required minlength="2" maxlength="40" placeholder="Juan David">
+                <p class="campo__error" id="error-nombres" role="alert"></p>
+              </div>
+              <div class="campo">
+                <label for="ap-apellidos">Apellidos</label>
+                <input type="text" id="ap-apellidos" name="apellidos" autocomplete="family-name" required minlength="2" maxlength="40" placeholder="Pérez López">
+                <p class="campo__error" id="error-apellidos" role="alert"></p>
+              </div>
+              <div class="campo">
+                <label for="ap-correo">Correo electrónico</label>
+                <input type="email" id="ap-correo" name="correo" autocomplete="email" required placeholder="juan.perez@example.com">
+                <p class="campo__error" id="error-correo" role="alert"></p>
+              </div>
+              <div class="campo">
+                <label for="ap-telefono">Teléfono</label>
+                <input type="tel" id="ap-telefono" name="telefono" inputmode="tel" autocomplete="tel" required minlength="7" maxlength="10" placeholder="3001234567">
+                <p class="campo__error" id="error-telefono" role="alert"></p>
+              </div>
+              <div class="campo">
+                <label for="ap-fecha">Fecha de nacimiento</label>
+                <input type="date" id="ap-fecha" name="fechaNacimiento" required max="2010-12-31">
+                <p class="campo__error" id="error-fechaNacimiento" role="alert"></p>
+              </div>
+              <div class="campo">
+                <label for="ap-ciudad">Ciudad</label>
+                <input type="text" id="ap-ciudad" name="ciudad" autocomplete="address-level2" required minlength="3" maxlength="40" placeholder="Neiva" list="ciudades">
+                <datalist id="ciudades">
+                  <option value="Neiva"></option>
+                  <option value="Pitalito"></option>
+                  <option value="Garzón"></option>
+                  <option value="La Plata"></option>
+                  <option value="Campoalegre"></option>
+                </datalist>
+                <p class="campo__error" id="error-ciudad" role="alert"></p>
+              </div>
+            </div>
+            <div class="panel-formulario__pie">
+              <p class="nota-formulario">Se enviará un <code>POST /aprendices</code> al servidor local.</p>
+              <div class="panel-formulario__botones">
+                <button type="button" class="btn btn--fantasma" id="btn-cancelar-formulario">Cancelar</button>
+                <button type="submit" class="btn btn--principal" id="btn-guardar-aprendiz">Registrar aprendiz</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="tabla-envoltura">
+          <table class="tabla">
+            <caption class="visualmente-oculto">Aprendices registrados en el sistema</caption>
+            <thead>
+              <tr>
+                <th scope="col">Documento</th>
+                <th scope="col">Nombre completo</th>
+                <th scope="col">Ciudad</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="col-acciones">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-aprendices">
+              <tr class="fila-carga"><td colspan="5"><span class="cargando">Consultando aprendices…</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pie-tabla" id="pie-aprendices"></p>
+      </section>
+
+      <!-- ============ OFERTA ============ -->
+      <section class="vista" data-vista-panel="oferta" aria-labelledby="titulo-oferta" hidden>
+        <div class="barra">
+          <div class="barra__titulo">
+            <h1 id="titulo-oferta">Oferta académica</h1>
+            <p class="barra__resumen" id="resumen-oferta">Cargando programas y cursos…</p>
+          </div>
+          <div class="barra__acciones">
+            <button type="button" class="btn btn--fantasma" id="btn-recargar-oferta">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg>
+              Recargar
+            </button>
+          </div>
+        </div>
+        <div id="lista-oferta" class="oferta">
+          <p class="cargando">Consultando la oferta académica…</p>
+        </div>
+      </section>
+
+      <!-- ============ MATRÍCULA ============ -->
+      <section class="vista" data-vista-panel="matricula" aria-labelledby="titulo-matricula" hidden>
+        <div class="barra">
+          <div class="barra__titulo">
+            <h1 id="titulo-matricula">Matrícula</h1>
+            <p class="barra__resumen" id="resumen-matricula">Cargando matrículas…</p>
+          </div>
+        </div>
+
+        <div class="matricula-disposicion">
+          <form id="form-matricula" class="hoja-formulario" novalidate>
+            <h2>Registrar matrícula</h2>
+            <p class="hoja-formulario__ayuda">Las listas se alimentan desde las colecciones de aprendices y cursos del servidor.</p>
+
+            <div class="campo">
+              <label for="ma-aprendiz">Aprendiz</label>
+              <select id="ma-aprendiz" name="aprendizId" required>
+                <option value="">Seleccione un aprendiz…</option>
+              </select>
+              <p class="campo__error" id="error-aprendizId" role="alert"></p>
+            </div>
+
+            <div class="campo">
+              <label for="ma-curso">Curso</label>
+              <select id="ma-curso" name="cursoId" required>
+                <option value="">Seleccione un curso…</option>
+              </select>
+              <p class="campo__error" id="error-cursoId" role="alert"></p>
+            </div>
+
+            <div class="campo">
+              <label for="ma-fecha">Fecha de matrícula</label>
+              <input type="date" id="ma-fecha" name="fechaMatricula" required>
+              <p class="campo__error" id="error-fechaMatricula" role="alert"></p>
+            </div>
+
+            <div class="campo">
+              <label for="ma-estado">Estado</label>
+              <select id="ma-estado" name="estado" required>
+                <option value="Matriculado">Matriculado</option>
+                <option value="Retirado">Retirado</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn--principal btn--ancho" id="btn-guardar-matricula">Registrar matrícula</button>
+            <p class="nota-formulario">Se enviará un <code>POST /matriculas</code> al servidor local.</p>
+          </form>
+
+          <div class="matricula-historial">
+            <h2>Matrículas registradas</h2>
+            <div class="tabla-envoltura">
+              <table class="tabla tabla--compacta">
+                <caption class="visualmente-oculto">Matrículas registradas</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Aprendiz</th>
+                    <th scope="col">Curso</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="cuerpo-matriculas">
+                  <tr class="fila-carga"><td colspan="4"><span class="cargando">Consultando matrículas…</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NOTAS ============ -->
+      <section class="vista" data-vista-panel="notas" aria-labelledby="titulo-notas" hidden>
+        <div class="barra">
+          <div class="barra__titulo">
+            <h1 id="titulo-notas">Historial de notas</h1>
+            <p class="barra__resumen" id="resumen-notas">Cargando calificaciones…</p>
+          </div>
+        </div>
+        <div class="tabla-envoltura">
+          <table class="tabla">
+            <caption class="visualmente-oculto">Calificaciones registradas por matrícula</caption>
+            <thead>
+              <tr>
+                <th scope="col">Aprendiz</th>
+                <th scope="col">Curso</th>
+                <th scope="col" class="col-numero">Nota</th>
+                <th scope="col">Observación</th>
+                <th scope="col">Fecha</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-notas">
+              <tr class="fila-carga"><td colspan="5"><span class="cargando">Consultando calificaciones…</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pie-tabla" id="pie-notas"></p>
+      </section>
+
+      <!-- ============ PROTOCOLO ============ -->
+      <section class="vista" data-vista-panel="protocolo" aria-labelledby="titulo-protocolo" hidden>
+        <div class="barra">
+          <div class="barra__titulo">
+            <h1 id="titulo-protocolo">Protocolo HTTP</h1>
+            <p class="barra__resumen">Cada respuesta del servidor se muestra con su código de estado real.</p>
+          </div>
+        </div>
+
+        <div class="protocolo">
+          <article class="prueba">
+            <h2>Prueba controlada de error</h2>
+            <p>
+              Se solicita un documento que no existe (<code>GET /aprendices/9999</code>).
+              El servidor debe responder <strong>404 Not Found</strong> y la aplicación debe
+              informarlo sin bloquearse ni dejar la tabla vacía.
+            </p>
+            <button type="button" class="btn btn--principal" id="btn-404-panel">
+              Consultar aprendiz inexistente
+            </button>
+            <p class="prueba__resultado" id="resultado-404" role="status"></p>
+          </article>
+
+          <article class="codigos">
+            <h2>Códigos que maneja el cliente</h2>
+            <dl class="codigos__lista">
+              <div>
+                <dt><span class="sello sello--ok">200</span> OK</dt>
+                <dd>Consulta o actualización exitosa.</dd>
+              </div>
+              <div>
+                <dt><span class="sello sello--ok">201</span> Created</dt>
+                <dd>El recurso se creó y quedó guardado en <code>db.json</code>.</dd>
+              </div>
+              <div>
+                <dt><span class="sello sello--error">404</span> Not Found</dt>
+                <dd>El recurso solicitado no existe; se informa y se conserva la vista actual.</dd>
+              </div>
+              <div>
+                <dt><span class="sello sello--error">500</span> Server Error</dt>
+                <dd>Falla del servidor; se ofrece reintentar la operación.</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="mensajes" id="mensajes" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
