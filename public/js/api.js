@@ -23,24 +23,6 @@
     }
   }
 
-  /* --- Observadores: la interfaz se suscribe para dibujar el registro --- */
-  const observadores = new Set();
-
-  function observar(callback) {
-    observadores.add(callback);
-    return () => observadores.delete(callback);
-  }
-
-  function avisar(registro) {
-    observadores.forEach((callback) => {
-      try {
-        callback(registro);
-      } catch (error) {
-        console.error("Fallo un observador de actividad:", error);
-      }
-    });
-  }
-
   const MENSAJES_ESTADO = {
     400: "La solicitud tiene datos inválidos.",
     404: "El recurso solicitado no existe en el servidor.",
@@ -75,7 +57,6 @@
     try {
       respuesta = await fetch(BASE_URL + ruta, opciones);
     } catch (error) {
-      avisar({ metodo, ruta, estado: 0, ok: false });
       throw new ErrorHttp(
         "No se pudo contactar el servidor. Verifica que json-server esté corriendo en el puerto 3000.",
         0,
@@ -94,8 +75,6 @@
         datos = texto;
       }
     }
-
-    avisar({ metodo, ruta, estado: respuesta.status, ok: respuesta.ok });
 
     if (!respuesta.ok) {
       throw new ErrorHttp(
@@ -157,7 +136,6 @@
   global.Api = {
     BASE_URL,
     ErrorHttp,
-    observar,
     peticion,
     aprendices,
     programas,

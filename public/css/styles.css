@@ -101,15 +101,13 @@ code {
 }
 
 body::-webkit-scrollbar,
-.tabla-envoltura::-webkit-scrollbar,
-.registro__lista::-webkit-scrollbar {
+.tabla-envoltura::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
 body::-webkit-scrollbar-thumb,
-.tabla-envoltura::-webkit-scrollbar-thumb,
-.registro__lista::-webkit-scrollbar-thumb {
+.tabla-envoltura::-webkit-scrollbar-thumb {
   background: #c3ccb9;
   border: 3px solid transparent;
   background-clip: content-box;
@@ -437,84 +435,7 @@ body::-webkit-scrollbar-track {
   font-weight: 700;
 }
 
-/* ---------- 6. Registro de actividad HTTP ---------- */
-.registro {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--linea);
-}
-
-.registro__cabecera {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0 2px 8px;
-}
-
-.registro__cabecera h2 {
-  font-family: var(--fuente-texto);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--tinta-tenue);
-}
-
-.registro__cuenta {
-  font-size: 11px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--tinta-tenue);
-}
-
-.registro__lista {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  max-height: 232px;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-}
-
-.registro__vacio {
-  padding: 10px 2px;
-  font-size: 12px;
-  color: var(--tinta-tenue);
-}
-
-.registro__fila {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 2px;
-  border-bottom: 1px solid var(--fondo-alt);
-  font-size: 12px;
-  animation: aparecer 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.registro__metodo {
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--tinta-media);
-}
-
-.registro__ruta {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--tinta-tenue);
-}
-
-.registro__fila .sello {
-  font-size: 10px;
-  padding: 1px 5px;
-}
-
-/* ---------- 7. Contenido y barra de título ---------- */
+/* ---------- 6. Contenido y barra de título ---------- */
 .contenido {
   min-width: 0;
   padding: 0 0 56px;
@@ -1488,10 +1409,6 @@ body::-webkit-scrollbar-track {
   .riel__item svg {
     width: 17px;
     height: 17px;
-  }
-
-  .registro {
-    display: none;
   }
 
   .rejilla {
