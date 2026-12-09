@@ -14,8 +14,53 @@
 
   /* ------------------------------ Utilidades ------------------------------ */
 
+  const EDAD_MINIMA_SENA = 14;
+  const FECHA_MINIMA_NACIMIENTO = "1900-01-01";
+
+  function formatearFechaISO(fecha) {
+    const anio = fecha.getFullYear();
+    const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+    const dia = String(fecha.getDate()).padStart(2, "0");
+    return `${anio}-${mes}-${dia}`;
+  }
+
   function hoyISO() {
-    return new Date().toISOString().slice(0, 10);
+    return formatearFechaISO(new Date());
+  }
+
+  function fechaLimiteEdadMinima(anios) {
+    const hoy = new Date();
+    const anio = hoy.getFullYear() - anios;
+    const mes = hoy.getMonth();
+    const ultimoDia = new Date(anio, mes + 1, 0).getDate();
+    const dia = Math.min(hoy.getDate(), ultimoDia);
+    return formatearFechaISO(new Date(anio, mes, dia));
+  }
+
+  function parsearFechaLocal(valor) {
+    const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor);
+    if (!partes) return null;
+    const anio = Number(partes[1]);
+    const mes = Number(partes[2]);
+    const dia = Number(partes[3]);
+    const fecha = new Date(anio, mes - 1, dia);
+    if (
+      fecha.getFullYear() !== anio ||
+      fecha.getMonth() !== mes - 1 ||
+      fecha.getDate() !== dia
+    ) {
+      return null;
+    }
+    return fecha;
+  }
+
+  function calcularEdad(fechaNacimiento, referencia = new Date()) {
+    let edad = referencia.getFullYear() - fechaNacimiento.getFullYear();
+    const difMes = referencia.getMonth() - fechaNacimiento.getMonth();
+    if (difMes < 0 || (difMes === 0 && referencia.getDate() < fechaNacimiento.getDate())) {
+      edad -= 1;
+    }
+    return edad;
   }
 
   function reportarError(error, contexto) {
@@ -165,8 +210,21 @@
     }
     if (!limpio.fechaNacimiento) {
       errores.fechaNacimiento = "Selecciona la fecha de nacimiento.";
-    } else if (new Date(limpio.fechaNacimiento) > new Date()) {
-      errores.fechaNacimiento = "La fecha no puede estar en el futuro.";
+    } else {
+      const fechaNac = parsearFechaLocal(limpio.fechaNacimiento);
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+      const fechaMinima = parsearFechaLocal(FECHA_MINIMA_NACIMIENTO);
+
+      if (!fechaNac) {
+        errores.fechaNacimiento = "Ingresa una fecha de nacimiento válida.";
+      } else if (fechaNac > hoy) {
+        errores.fechaNacimiento = "La fecha no puede estar en el futuro.";
+      } else if (fechaNac < fechaMinima) {
+        errores.fechaNacimiento = "Ingresa una fecha de nacimiento válida (desde 1900).";
+      } else if (calcularEdad(fechaNac, hoy) < EDAD_MINIMA_SENA) {
+        errores.fechaNacimiento = `El aprendiz debe tener al menos ${EDAD_MINIMA_SENA} años cumplidos según el Reglamento del Aprendiz SENA.`;
+      }
     }
     if (limpio.ciudad.length < 3) {
       errores.ciudad = "Escribe el nombre de la ciudad.";
@@ -426,6 +484,9 @@
   async function iniciar() {
     conectarEventos();
 
+    const campoFechaNacimiento = document.querySelector("#ap-fecha");
+    campoFechaNacimiento.min = FECHA_MINIMA_NACIMIENTO;
+    campoFechaNacimiento.max = fechaLimiteEdadMinima(EDAD_MINIMA_SENA);
     document.querySelector("#ma-fecha").value = hoyISO();
 
     await comprobarConexion();
