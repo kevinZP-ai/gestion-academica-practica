@@ -433,7 +433,6 @@
   /* -------------------------------- Arranque -------------------------------- */
 
   async function iniciar() {
-    Api.observar(UI.registrarActividad);
     conectarEventos();
 
     document.querySelector("#ma-fecha").value = hoyISO();
