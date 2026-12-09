@@ -170,28 +170,18 @@ código de cada petición realizada durante la sesión.
 
 ### Cliente y API en ejecución simultánea
 
-Un único proceso sirve el cliente y registra cada petición. La aplicación muestra ese mismo
-registro en la barra lateral, con método, ruta y código de respuesta:
+Un único proceso sirve el cliente y registra cada petición en la consola de `json-server`, mientras
+la interfaz refleja el mismo tráfico en la barra lateral con método, ruta y código de respuesta:
 
 | Cliente en el navegador | Registro de actividad HTTP |
 | --- | --- |
 | ![Cliente de gestión académica](docs/capturas/01-aprendices.png) | ![Registro de actividad HTTP](docs/capturas/00-registro-actividad.png) |
 
-Salida real de la consola del servidor durante una sesión de prueba:
+Captura real de la consola del servidor (`npm start`) registrando las consultas `GET 200`, la
+validación previa de documento, el ciclo CRUD (`POST 201`, `PATCH 200`, `DELETE 200`) y la prueba
+controlada del recurso inexistente (`GET /aprendices/9999 404`):
 
-```
-GET /aprendices 200 19.582 ms - 831
-GET /programas 200 2.541 ms - 327
-GET /cursos 200 32.250 ms - 741
-GET /instructores 200 32.961 ms - 422
-GET /matriculas 200 16.727 ms - 499
-POST /matriculas 201 29.263 ms - 109
-GET /aprendices 200 20.583 ms - 831
-GET /calificaciones 200 2.448 ms - 384
-GET /aprendices/9999 404 20.272 ms - 2
-```
-
-La última línea corresponde a la prueba controlada del recurso inexistente.
+![Consola del servidor json-server](docs/capturas/15-consola-servidor.png)
 
 ### Registro de un aprendiz
 
@@ -257,14 +247,11 @@ matrículas conserva aprendiz, curso, fecha y estado sin desplazamiento horizont
    `id` asignado y `estado: "Activo"`.
 4. Alterna su estado y elimínalo: el archivo refleja ambos cambios.
 
-La consola del servidor muestra el detalle de cada petición junto a su código de respuesta:
+La consola del servidor registra cada petición con su código de respuesta y `git diff db.json`
+permite comprobar el cambio escrito en disco tras registrar un aprendiz (`POST /aprendices 201`)
+y cambiar su estado (`PATCH /aprendices/4 200`):
 
-```
-POST /aprendices 201 12ms
-PATCH /aprendices/4 200 8ms
-DELETE /aprendices/4 200 6ms
-GET /aprendices 200 3ms
-```
+![Persistencia verificada en db.json](docs/capturas/16-persistencia-db.png)
 
 ---
 
@@ -306,6 +293,8 @@ entrega final.
 | `feat/ui` | `feat` | `public/js/ui.js` (capa de presentación DOM y avisos HTTP) |
 | `feat/app` | `feat` | `public/js/app.js` (orquestador, validaciones, matrículas y prueba 404) |
 | `docs/readme` | `docs` | `README.md` y capturas de evidencia en `docs/capturas/` |
+| `fix/feedback-get` | `fix` | Retroalimentación visual `200 OK` en las consultas `GET` de las vistas |
+| `docs/evidencias-consola` | `docs` | Capturas de consola del servidor (`15-consola-servidor.png`) y persistencia en `db.json` (`16-persistencia-db.png`) |
 
 Patrón seguido en cada bloque:
 
