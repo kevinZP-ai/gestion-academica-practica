@@ -1,27 +1,39 @@
 /* ==========================================================================
    Gestión Académica · SENA
-   Planilla institucional: papel, reglas finas y verde de marca como campo.
+   Portal académico: papel limpio, reglas pizarra y azul marino institucional.
    ========================================================================== */
 
 /* ---------- 1. Tokens ---------- */
 :root {
-  /* Color */
-  --verde: #39a900;
-  --verde-oscuro: #2a7d00;
-  --verde-profundo: #1e5c00;
-  --verde-tenue: #e9f6df;
-  --tinta: #16201a;
-  --tinta-media: #3d4a3a;
-  --tinta-tenue: #5f6b59;
+  /* Color de marca y navegación */
+  --cabecera: #0f2442;
+  --acento: #1d4ed8;
+  --acento-oscuro: #1e40af;
+  --acento-tenue: #eff6ff;
+  --acento-borde: #bfdbfe;
+
+  /* Neutros pizarra */
+  --tinta: #0f172a;
+  --tinta-media: #334155;
+  --tinta-tenue: #475569;
+  --placeholder: #64748b;
   --papel: #ffffff;
-  --fondo: #f4f6f0;
-  --fondo-alt: #eef1e8;
-  --linea: #dce2d4;
-  --linea-fuerte: #b9c3b0;
-  --rojo: #a3231b;
-  --rojo-tenue: #fdeeeb;
-  --ambar: #7a5200;
-  --ambar-tenue: #fbf1db;
+  --fondo: #f8fafc;
+  --fondo-alt: #f1f5f9;
+  --linea: #e2e8f0;
+  --linea-fuerte: #cbd5e1;
+
+  /* Semánticos */
+  --ok: #15803d;
+  --ok-profundo: #166534;
+  --ok-tenue: #ecfdf5;
+  --ok-borde: #bbf7d0;
+  --rojo: #b91c1c;
+  --rojo-profundo: #991b1b;
+  --rojo-tenue: #fef2f2;
+  --rojo-borde: #fecaca;
+  --ambar: #92400e;
+  --ambar-tenue: #fffbeb;
 
   /* Tipografía */
   --fuente-display: "Archivo", "Segoe UI", system-ui, sans-serif;
@@ -35,8 +47,8 @@
   --topbar: 58px;
 
   /* Elevación: sólo donde hay una capa real sobre otra */
-  --sombra-panel: 0 8px 28px rgba(22, 32, 26, 0.07);
-  --sombra-toast: 0 12px 32px rgba(22, 32, 26, 0.16);
+  --sombra-panel: 0 8px 28px rgba(15, 23, 42, 0.08);
+  --sombra-toast: 0 12px 32px rgba(15, 23, 42, 0.14);
 
   --transicion: 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -90,12 +102,12 @@ code {
 }
 
 ::selection {
-  background: var(--verde-tenue);
-  color: var(--verde-profundo);
+  background: #dbeafe;
+  color: #1e3a8a;
 }
 
 :focus-visible {
-  outline: 2px solid var(--verde-profundo);
+  outline: 2px solid var(--acento);
   outline-offset: 2px;
   border-radius: var(--radio-s);
 }
@@ -108,7 +120,7 @@ body::-webkit-scrollbar,
 
 body::-webkit-scrollbar-thumb,
 .tabla-envoltura::-webkit-scrollbar-thumb {
-  background: #c3ccb9;
+  background: #cbd5e1;
   border: 3px solid transparent;
   background-clip: content-box;
   border-radius: 999px;
@@ -158,8 +170,8 @@ body::-webkit-scrollbar-track {
   gap: 24px;
   height: var(--topbar);
   padding: 0 22px;
-  background: var(--verde);
-  border-bottom: 1px solid rgba(15, 31, 11, 0.45);
+  background: var(--cabecera);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .marca {
@@ -187,15 +199,14 @@ body::-webkit-scrollbar-track {
   font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #0f1f0b;
+  color: #f8fafc;
 }
 
 .marca__texto span {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.045em;
-  color: #20330f;
-  opacity: 0.82;
+  color: #bfd3f2;
   white-space: nowrap;
 }
 
@@ -211,30 +222,30 @@ body::-webkit-scrollbar-track {
   gap: 8px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #0f1f0b;
+  color: #e2ecfa;
 }
 
 .conexion__punto {
   width: 8px;
   height: 8px;
   flex: none;
-  background: #0f1f0b;
+  background: #93c5fd;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px rgba(15, 31, 11, 0.18);
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.24);
 }
 
 .conexion[data-estado="ok"] .conexion__punto {
-  background: #0f1f0b;
-  box-shadow: 0 0 0 3px rgba(15, 31, 11, 0.18);
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24);
 }
 
 .conexion[data-estado="error"] {
-  color: #3d0a05;
+  color: #fecaca;
 }
 
 .conexion[data-estado="error"] .conexion__punto {
-  background: #a3231b;
-  box-shadow: 0 0 0 3px rgba(76, 10, 5, 0.22);
+  background: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.28);
 }
 
 .conexion[data-estado="espera"] .conexion__punto {
@@ -244,10 +255,10 @@ body::-webkit-scrollbar-track {
 @keyframes latido {
   0%,
   100% {
-    box-shadow: 0 0 0 3px rgba(15, 31, 11, 0.18);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(15, 31, 11, 0.05);
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.06);
   }
 }
 
@@ -299,14 +310,14 @@ body::-webkit-scrollbar-track {
 }
 
 .btn--principal {
-  background: var(--verde-oscuro);
-  border-color: var(--verde-oscuro);
+  background: var(--acento);
+  border-color: var(--acento);
   color: #fff;
 }
 
 .btn--principal:hover:not(:disabled) {
-  background: var(--verde-profundo);
-  border-color: var(--verde-profundo);
+  background: var(--acento-oscuro);
+  border-color: var(--acento-oscuro);
 }
 
 .btn--fantasma {
@@ -323,14 +334,15 @@ body::-webkit-scrollbar-track {
 .btn--sello {
   min-height: 32px;
   padding: 6px 12px;
-  background: transparent;
-  border-color: rgba(15, 31, 11, 0.55);
-  color: #0f1f0b;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(226, 236, 250, 0.32);
+  color: #f8fafc;
   font-size: 12.5px;
 }
 
 .btn--sello:hover {
-  background: rgba(15, 31, 11, 0.08);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(226, 236, 250, 0.52);
 }
 
 .btn--sello__corto {
@@ -365,7 +377,7 @@ body::-webkit-scrollbar-track {
 
 .btn--peligro:hover:not(:disabled) {
   background: var(--rojo-tenue);
-  border-color: #eec4be;
+  border-color: var(--rojo-borde);
   color: var(--rojo);
 }
 
@@ -430,8 +442,9 @@ body::-webkit-scrollbar-track {
 }
 
 .riel__item[aria-current="page"] {
-  background: var(--verde-tenue);
-  color: var(--verde-profundo);
+  background: var(--acento-tenue);
+  border-color: var(--acento-borde);
+  color: var(--acento-oscuro);
   font-weight: 700;
 }
 
@@ -522,7 +535,7 @@ body::-webkit-scrollbar-track {
 }
 
 .buscador input::placeholder {
-  color: #7d8877;
+  color: var(--placeholder);
 }
 
 .buscador input:hover {
@@ -531,8 +544,8 @@ body::-webkit-scrollbar-track {
 
 .buscador input:focus {
   outline: none;
-  border-color: var(--verde-oscuro);
-  box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.16);
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
 }
 
 /* ---------- 8. Tablas ---------- */
@@ -579,11 +592,11 @@ body::-webkit-scrollbar-track {
 }
 
 .tabla tbody tr:hover {
-  background: #f8faf4;
+  background: #f8fafc;
 }
 
 .tabla tbody tr:focus-within {
-  background: #f4f8ee;
+  background: #f1f5f9;
 }
 
 .col-acciones {
@@ -630,7 +643,7 @@ body::-webkit-scrollbar-track {
   gap: 6px;
   padding: 3px 4px 3px 10px;
   background: var(--rojo-tenue);
-  border: 1px solid #eec4be;
+  border: 1px solid var(--rojo-borde);
   border-radius: var(--radio-m);
   animation: aparecer 160ms ease-out both;
 }
@@ -638,17 +651,17 @@ body::-webkit-scrollbar-track {
 .confirmacion__texto {
   font-size: 12px;
   font-weight: 600;
-  color: #7a1c15;
+  color: var(--rojo-profundo);
   white-space: nowrap;
 }
 
 .confirmacion .btn--icono {
-  color: #7a1c15;
+  color: var(--rojo-profundo);
 }
 
 .confirmacion .btn--peligro {
   background: #fff;
-  border-color: #e3b3ac;
+  border-color: #fca5a5;
 }
 
 .fila-carga td {
@@ -733,9 +746,9 @@ body::-webkit-scrollbar-track {
 }
 
 .insignia--activo {
-  background: var(--verde-tenue);
-  border-color: #c6e6ac;
-  color: var(--verde-profundo);
+  background: var(--ok-tenue);
+  border-color: var(--ok-borde);
+  color: var(--ok-profundo);
 }
 
 .insignia--inactivo {
@@ -745,14 +758,14 @@ body::-webkit-scrollbar-track {
 }
 
 .insignia--matriculado {
-  background: var(--verde-tenue);
-  border-color: #c6e6ac;
-  color: var(--verde-profundo);
+  background: var(--ok-tenue);
+  border-color: var(--ok-borde);
+  color: var(--ok-profundo);
 }
 
 .insignia--retirado {
   background: var(--rojo-tenue);
-  border-color: #f0c9c3;
+  border-color: var(--rojo-borde);
   color: var(--rojo);
 }
 
@@ -772,14 +785,14 @@ body::-webkit-scrollbar-track {
 }
 
 .sello--ok {
-  background: var(--verde-tenue);
-  border-color: #c6e6ac;
-  color: var(--verde-profundo);
+  background: var(--ok-tenue);
+  border-color: var(--ok-borde);
+  color: var(--ok-profundo);
 }
 
 .sello--error {
   background: var(--rojo-tenue);
-  border-color: #f0c9c3;
+  border-color: var(--rojo-borde);
   color: var(--rojo);
 }
 
@@ -851,7 +864,7 @@ body::-webkit-scrollbar-track {
 }
 
 .campo input::placeholder {
-  color: #7d8877;
+  color: var(--placeholder);
 }
 
 .campo input:hover,
@@ -862,8 +875,8 @@ body::-webkit-scrollbar-track {
 .campo input:focus,
 .campo select:focus {
   outline: none;
-  border-color: var(--verde-oscuro);
-  box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.16);
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
 }
 
 .campo select {
@@ -872,8 +885,8 @@ body::-webkit-scrollbar-track {
 
 .campo--error input,
 .campo--error select {
-  border-color: #cf5a4d;
-  background-color: #fffbfa;
+  border-color: #dc2626;
+  background-color: #fffafa;
 }
 
 .campo__error {
@@ -951,9 +964,9 @@ body::-webkit-scrollbar-track {
   justify-content: center;
   min-width: 54px;
   padding: 6px 8px;
-  background: var(--verde);
+  background: var(--cabecera);
   border-radius: var(--radio-s);
-  color: #0f1f0b;
+  color: #f8fafc;
   font-family: var(--fuente-display);
   font-size: 12.5px;
   font-weight: 800;
@@ -1098,11 +1111,11 @@ body::-webkit-scrollbar-track {
 }
 
 .fila-baja {
-  background: #fbe8e4;
+  background: var(--rojo-tenue);
 }
 
 .fila-baja:hover {
-  background: #f8ddd8;
+  background: #fee2e2;
 }
 
 .fila-baja .nota {
@@ -1110,19 +1123,19 @@ body::-webkit-scrollbar-track {
 }
 
 .fila-baja .celda-observacion {
-  color: #7a1c15;
+  color: var(--rojo-profundo);
 }
 
 .etiqueta-baja {
   display: inline-block;
   margin-left: 8px;
   padding: 1px 6px;
-  border: 1px solid #e5b3ac;
+  border: 1px solid #fca5a5;
   border-radius: var(--radio-s);
   background: #fff;
   color: var(--rojo);
   font-family: var(--fuente-texto);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
   vertical-align: 2px;
@@ -1215,12 +1228,12 @@ body::-webkit-scrollbar-track {
 }
 
 .mensaje[data-tipo="exito"] {
-  border-color: #b9dda0;
+  border-color: var(--ok-borde);
 }
 
 .mensaje[data-tipo="error"] {
-  border-color: #e3b3ac;
-  background: #fffbfa;
+  border-color: var(--rojo-borde);
+  background: #fffafa;
 }
 
 .mensaje__texto {
@@ -1454,7 +1467,7 @@ body::-webkit-scrollbar-track {
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--linea);
     border-bottom: 0;
-    box-shadow: 0 -4px 16px rgba(22, 32, 26, 0.06);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
     overflow-x: visible;
   }
 
