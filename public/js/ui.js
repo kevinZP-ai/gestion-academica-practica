@@ -308,16 +308,16 @@
                       );
                       return `
                         <tr>
-                          <td>
+                          <td data-etiqueta="Curso">
                             <span class="celda-nombre">${esc(curso.nombre)}</span>
                             <span class="curso__descripcion">${esc(curso.descripcion || "")}</span>
                           </td>
-                          <td class="celda-ciudad">${
+                          <td class="celda-ciudad" data-etiqueta="Instructor">${
                             instructor ? esc(`${instructor.nombres} ${instructor.apellidos}`) : "Sin asignar"
                           }</td>
-                          <td class="celda-horas"><strong>${esc(curso.horas)}</strong> horas<span>totales</span></td>
-                          <td class="celda-horas"><strong>${esc(curso.intensidadHoraria ?? "—")}</strong> h/semana<span>presencial</span></td>
-                          <td><span class="insignia insignia--${
+                          <td class="celda-horas" data-etiqueta="Duración"><strong>${esc(curso.horas)}</strong> horas<span>totales</span></td>
+                          <td class="celda-horas" data-etiqueta="Intensidad"><strong>${esc(curso.intensidadHoraria ?? "—")}</strong> h/semana<span>presencial</span></td>
+                          <td data-etiqueta="Estado"><span class="insignia insignia--${
                             curso.estado === "Disponible" ? "activo" : "inactivo"
                           }">${esc(curso.estado)}</span></td>
                         </tr>`;
