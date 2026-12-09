@@ -53,6 +53,63 @@
     }
   }
 
+  async function cargarOferta() {
+    try {
+      const [programas, cursos, instructores] = await Promise.all([
+        Api.programas.listar(),
+        Api.cursos.listar(),
+        Api.instructores.listar(),
+      ]);
+      UI.oferta(programas.datos, cursos.datos, instructores.datos);
+    } catch (error) {
+      reportarError(error, "consultar la oferta académica");
+    }
+  }
+
+  async function cargarMatriculas() {
+    try {
+      const [matriculas, aprendices, cursos] = await Promise.all([
+        Api.matriculas.listar(),
+        Api.aprendices.listar(),
+        Api.cursos.listar(),
+      ]);
+      UI.opcionesAprendices(aprendices.datos);
+      UI.opcionesCursos(cursos.datos);
+      UI.tablaMatriculas(matriculas.datos, aprendices.datos, cursos.datos);
+    } catch (error) {
+      reportarError(error, "consultar las matrículas");
+    }
+  }
+
+  async function cargarNotas() {
+    try {
+      const [calificaciones, matriculas, aprendices, cursos] = await Promise.all([
+        Api.calificaciones.listar(),
+        Api.matriculas.listar(),
+        Api.aprendices.listar(),
+        Api.cursos.listar(),
+      ]);
+      UI.tablaNotas(
+        calificaciones.datos,
+        matriculas.datos,
+        aprendices.datos,
+        cursos.datos
+      );
+    } catch (error) {
+      reportarError(error, "consultar las calificaciones");
+    }
+  }
+
+  function cargarVista(nombre) {
+    vistaActual = nombre;
+    UI.cambiarVista(nombre);
+
+    if (nombre === "aprendices") cargarAprendices();
+    if (nombre === "oferta") cargarOferta();
+    if (nombre === "matricula") cargarMatriculas();
+    if (nombre === "notas") cargarNotas();
+  }
+
   /* ----------------------------- Aprendices ----------------------------- */
 
   function leerFormularioAprendiz(formulario) {
@@ -179,9 +236,113 @@
     }
   }
 
+  /* ------------------------------ Matrícula ------------------------------ */
+
+  async function registrarMatricula(evento) {
+    evento.preventDefault();
+    const formulario = evento.currentTarget;
+    const boton = document.querySelector("#btn-guardar-matricula");
+    const datos = Object.fromEntries(new FormData(formulario).entries());
+
+    const errores = {};
+    if (!datos.aprendizId) errores.aprendizId = "Selecciona un aprendiz.";
+    if (!datos.cursoId) errores.cursoId = "Selecciona un curso.";
+    if (!datos.fechaMatricula) errores.fechaMatricula = "Selecciona la fecha de matrícula.";
+
+    UI.limpiarErrores("form-matricula");
+
+    if (Object.keys(errores).length) {
+      UI.erroresFormulario("form-matricula", errores);
+      UI.mensaje("error", "Matrícula incompleta", " Selecciona aprendiz, curso y fecha.", null);
+      return;
+    }
+
+    UI.botonOcupado(boton, true, "Registrando…");
+
+    try {
+      // 1. Verificación previa: el aprendiz no debe tener ya ese curso.
+      const { datos: matriculas } = await Api.matriculas.listar();
+      const repetida = matriculas.some(
+        (matricula) =>
+          Number(matricula.aprendizId) === Number(datos.aprendizId) &&
+          Number(matricula.cursoId) === Number(datos.cursoId)
+      );
+
+      if (repetida) {
+        UI.erroresFormulario("form-matricula", {
+          cursoId: "Este aprendiz ya está matriculado en este curso.",
+        });
+        UI.mensaje(
+          "error",
+          "Matrícula duplicada",
+          " El aprendiz ya tiene una matrícula en el curso seleccionado. No se envió la petición POST.",
+          null
+        );
+        return;
+      }
+
+      // 2. Registro real.
+      const creada = await Api.matriculas.crear({
+        aprendizId: Number(datos.aprendizId),
+        cursoId: Number(datos.cursoId),
+        fechaMatricula: datos.fechaMatricula,
+        estado: datos.estado,
+      });
+
+      formulario.reset();
+      document.querySelector("#ma-fecha").value = hoyISO();
+      UI.mensaje(
+        "exito",
+        "Matrícula registrada",
+        ` Se creó la matrícula ${creada.datos.id} con estado ${creada.datos.estado}.`,
+        creada.estado
+      );
+      await cargarMatriculas();
+    } catch (error) {
+      reportarError(error, "registrar la matrícula");
+    } finally {
+      UI.botonOcupado(boton, false);
+    }
+  }
+
+  /* -------------------------- Prueba de error 404 -------------------------- */
+
+  async function probarRecursoInexistente() {
+    try {
+      const respuesta = await Api.diagnostico.recursoInexistente(9999);
+      UI.resultadoPrueba404(
+        "ok",
+        `<strong>Respuesta inesperada</strong>El servidor respondió ${respuesta.estado}. El aprendiz 9999 existe en la base de datos.`
+      );
+    } catch (error) {
+      if (error instanceof Api.ErrorHttp && error.estado === 404) {
+        UI.resultadoPrueba404(
+          "error",
+          `<strong>404 Not Found</strong>El servidor no encontró el aprendiz 9999. La aplicación capturó el error, informó al usuario y mantuvo la vista actual sin bloquearse.`
+        );
+        UI.mensaje(
+          "error",
+          "Recurso no encontrado",
+          " GET /aprendices/9999 devolvió 404. Se capturó el error y la aplicación sigue disponible.",
+          404
+        );
+      } else {
+        UI.resultadoPrueba404(
+          "error",
+          `<strong>No fue posible completar la prueba</strong>${error.message}`
+        );
+        reportarError(error, "completar la prueba de error");
+      }
+    }
+  }
+
   /* ------------------------------- Eventos ------------------------------- */
 
   function conectarEventos() {
+    document.querySelectorAll("[data-vista]").forEach((boton) => {
+      boton.addEventListener("click", () => cargarVista(boton.dataset.vista));
+    });
+
     document
       .querySelector("#busqueda-aprendices")
       .addEventListener("input", (evento) => {
@@ -202,6 +363,13 @@
       .addEventListener("click", UI.cerrarFormulario);
 
     document.querySelector("#form-aprendiz").addEventListener("submit", registrarAprendiz);
+    document.querySelector("#form-matricula").addEventListener("submit", registrarMatricula);
+
+    document.querySelector("#btn-recargar-oferta").addEventListener("click", async (evento) => {
+      UI.botonOcupado(evento.currentTarget, true, "Consultando…");
+      await cargarOferta();
+      UI.botonOcupado(evento.currentTarget, false);
+    });
 
     document.querySelector("#cuerpo-aprendices").addEventListener("click", (evento) => {
       const boton = evento.target.closest("button[data-accion]");
@@ -215,6 +383,13 @@
       if (accion === "confirmar-eliminar") eliminarAprendiz(id, documento, boton);
     });
 
+    document
+      .querySelector("#btn-probar-404")
+      .addEventListener("click", probarRecursoInexistente);
+    document
+      .querySelector("#btn-404-panel")
+      .addEventListener("click", probarRecursoInexistente);
+
     window.addEventListener("online", comprobarConexion);
   }
 
@@ -223,6 +398,8 @@
   async function iniciar() {
     Api.observar(UI.registrarActividad);
     conectarEventos();
+
+    document.querySelector("#ma-fecha").value = hoyISO();
 
     await comprobarConexion();
     await cargarAprendices();
