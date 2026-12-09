@@ -35,12 +35,6 @@
   --ambar: #92400e;
   --ambar-tenue: #fffbeb;
 
-  /* Compatibilidad temporal mientras migran componentes internos */
-  --verde: var(--cabecera);
-  --verde-oscuro: var(--acento);
-  --verde-profundo: var(--ok-profundo);
-  --verde-tenue: var(--ok-tenue);
-
   /* Tipografía */
   --fuente-display: "Archivo", "Segoe UI", system-ui, sans-serif;
   --fuente-texto: "Public Sans", "Segoe UI", system-ui, sans-serif;
@@ -383,7 +377,7 @@ body::-webkit-scrollbar-track {
 
 .btn--peligro:hover:not(:disabled) {
   background: var(--rojo-tenue);
-  border-color: #eec4be;
+  border-color: var(--rojo-borde);
   color: var(--rojo);
 }
 
@@ -541,7 +535,7 @@ body::-webkit-scrollbar-track {
 }
 
 .buscador input::placeholder {
-  color: #7d8877;
+  color: var(--placeholder);
 }
 
 .buscador input:hover {
@@ -550,8 +544,8 @@ body::-webkit-scrollbar-track {
 
 .buscador input:focus {
   outline: none;
-  border-color: var(--verde-oscuro);
-  box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.16);
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
 }
 
 /* ---------- 8. Tablas ---------- */
@@ -598,11 +592,11 @@ body::-webkit-scrollbar-track {
 }
 
 .tabla tbody tr:hover {
-  background: #f8faf4;
+  background: #f8fafc;
 }
 
 .tabla tbody tr:focus-within {
-  background: #f4f8ee;
+  background: #f1f5f9;
 }
 
 .col-acciones {
@@ -649,7 +643,7 @@ body::-webkit-scrollbar-track {
   gap: 6px;
   padding: 3px 4px 3px 10px;
   background: var(--rojo-tenue);
-  border: 1px solid #eec4be;
+  border: 1px solid var(--rojo-borde);
   border-radius: var(--radio-m);
   animation: aparecer 160ms ease-out both;
 }
@@ -657,17 +651,17 @@ body::-webkit-scrollbar-track {
 .confirmacion__texto {
   font-size: 12px;
   font-weight: 600;
-  color: #7a1c15;
+  color: var(--rojo-profundo);
   white-space: nowrap;
 }
 
 .confirmacion .btn--icono {
-  color: #7a1c15;
+  color: var(--rojo-profundo);
 }
 
 .confirmacion .btn--peligro {
   background: #fff;
-  border-color: #e3b3ac;
+  border-color: #fca5a5;
 }
 
 .fila-carga td {
@@ -752,9 +746,9 @@ body::-webkit-scrollbar-track {
 }
 
 .insignia--activo {
-  background: var(--verde-tenue);
-  border-color: #c6e6ac;
-  color: var(--verde-profundo);
+  background: var(--ok-tenue);
+  border-color: var(--ok-borde);
+  color: var(--ok-profundo);
 }
 
 .insignia--inactivo {
@@ -764,14 +758,14 @@ body::-webkit-scrollbar-track {
 }
 
 .insignia--matriculado {
-  background: var(--verde-tenue);
-  border-color: #c6e6ac;
-  color: var(--verde-profundo);
+  background: var(--ok-tenue);
+  border-color: var(--ok-borde);
+  color: var(--ok-profundo);
 }
 
 .insignia--retirado {
   background: var(--rojo-tenue);
-  border-color: #f0c9c3;
+  border-color: var(--rojo-borde);
   color: var(--rojo);
 }
 
@@ -791,14 +785,14 @@ body::-webkit-scrollbar-track {
 }
 
 .sello--ok {
-  background: var(--verde-tenue);
-  border-color: #c6e6ac;
-  color: var(--verde-profundo);
+  background: var(--ok-tenue);
+  border-color: var(--ok-borde);
+  color: var(--ok-profundo);
 }
 
 .sello--error {
   background: var(--rojo-tenue);
-  border-color: #f0c9c3;
+  border-color: var(--rojo-borde);
   color: var(--rojo);
 }
 
@@ -870,7 +864,7 @@ body::-webkit-scrollbar-track {
 }
 
 .campo input::placeholder {
-  color: #7d8877;
+  color: var(--placeholder);
 }
 
 .campo input:hover,
@@ -881,8 +875,8 @@ body::-webkit-scrollbar-track {
 .campo input:focus,
 .campo select:focus {
   outline: none;
-  border-color: var(--verde-oscuro);
-  box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.16);
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
 }
 
 .campo select {
@@ -891,8 +885,8 @@ body::-webkit-scrollbar-track {
 
 .campo--error input,
 .campo--error select {
-  border-color: #cf5a4d;
-  background-color: #fffbfa;
+  border-color: #dc2626;
+  background-color: #fffafa;
 }
 
 .campo__error {
@@ -970,9 +964,9 @@ body::-webkit-scrollbar-track {
   justify-content: center;
   min-width: 54px;
   padding: 6px 8px;
-  background: var(--verde);
+  background: var(--cabecera);
   border-radius: var(--radio-s);
-  color: #0f1f0b;
+  color: #f8fafc;
   font-family: var(--fuente-display);
   font-size: 12.5px;
   font-weight: 800;
@@ -1117,11 +1111,11 @@ body::-webkit-scrollbar-track {
 }
 
 .fila-baja {
-  background: #fbe8e4;
+  background: var(--rojo-tenue);
 }
 
 .fila-baja:hover {
-  background: #f8ddd8;
+  background: #fee2e2;
 }
 
 .fila-baja .nota {
@@ -1129,19 +1123,19 @@ body::-webkit-scrollbar-track {
 }
 
 .fila-baja .celda-observacion {
-  color: #7a1c15;
+  color: var(--rojo-profundo);
 }
 
 .etiqueta-baja {
   display: inline-block;
   margin-left: 8px;
   padding: 1px 6px;
-  border: 1px solid #e5b3ac;
+  border: 1px solid #fca5a5;
   border-radius: var(--radio-s);
   background: #fff;
   color: var(--rojo);
   font-family: var(--fuente-texto);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
   vertical-align: 2px;
@@ -1234,12 +1228,12 @@ body::-webkit-scrollbar-track {
 }
 
 .mensaje[data-tipo="exito"] {
-  border-color: #b9dda0;
+  border-color: var(--ok-borde);
 }
 
 .mensaje[data-tipo="error"] {
-  border-color: #e3b3ac;
-  background: #fffbfa;
+  border-color: var(--rojo-borde);
+  background: #fffafa;
 }
 
 .mensaje__texto {
@@ -1473,7 +1467,7 @@ body::-webkit-scrollbar-track {
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--linea);
     border-bottom: 0;
-    box-shadow: 0 -4px 16px rgba(22, 32, 26, 0.06);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
     overflow-x: visible;
   }
 
