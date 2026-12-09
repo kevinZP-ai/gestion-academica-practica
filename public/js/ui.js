@@ -267,6 +267,324 @@
     tablaAprendices(listaAprendicesActual);
   }
 
+  /* -------------------------------- Oferta -------------------------------- */
+
+  function oferta(programas, cursos, instructores) {
+    const contenedor = $("#lista-oferta");
+    const totalCursos = cursos.length;
+
+    $("#resumen-oferta").textContent =
+      `${programas.length} ${programas.length === 1 ? "programa" : "programas"} · ` +
+      `${totalCursos} ${totalCursos === 1 ? "curso disponible" : "cursos disponibles"}`;
+
+    if (!programas.length) {
+      contenedor.innerHTML =
+        '<p class="oferta--cargando">No hay programas registrados en el servidor.</p>';
+      return;
+    }
+
+    contenedor.innerHTML = programas
+      .map((programa) => {
+        const propios = cursos.filter((curso) => Number(curso.programaId) === Number(programa.id));
+        const filas = propios.length
+          ? `
+            <div class="tabla-envoltura">
+              <table class="tabla">
+                <caption class="visualmente-oculto">Cursos del programa ${esc(programa.nombre)}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Curso</th>
+                    <th scope="col">Instructor</th>
+                    <th scope="col">Duración</th>
+                    <th scope="col">Intensidad</th>
+                    <th scope="col">Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${propios
+                    .map((curso) => {
+                      const instructor = instructores.find(
+                        (item) => Number(item.id) === Number(curso.instructorId)
+                      );
+                      return `
+                        <tr>
+                          <td>
+                            <span class="celda-nombre">${esc(curso.nombre)}</span>
+                            <span class="curso__descripcion">${esc(curso.descripcion || "")}</span>
+                          </td>
+                          <td class="celda-ciudad">${
+                            instructor ? esc(`${instructor.nombres} ${instructor.apellidos}`) : "Sin asignar"
+                          }</td>
+                          <td class="celda-horas"><strong>${esc(curso.horas)}</strong> horas<span>totales</span></td>
+                          <td class="celda-horas"><strong>${esc(curso.intensidadHoraria ?? "—")}</strong> h/semana<span>presencial</span></td>
+                          <td><span class="insignia insignia--${
+                            curso.estado === "Disponible" ? "activo" : "inactivo"
+                          }">${esc(curso.estado)}</span></td>
+                        </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>`
+          : '<p class="programa__vacio">Este programa todavía no tiene cursos asignados.</p>';
+
+        return `
+          <article class="programa">
+            <header class="programa__cabecera">
+              <div class="programa__identidad">
+                <span class="programa__codigo">${esc(programa.codigo)}</span>
+                <div>
+                  <h2 class="programa__nombre">${esc(programa.nombre)}</h2>
+                  <p class="programa__nivel">${esc(programa.nivel)} · ${
+          propios.length
+        } ${propios.length === 1 ? "curso" : "cursos"}</p>
+                </div>
+              </div>
+              <div class="programa__datos">
+                <div class="dato">
+                  <span class="dato__valor">${esc(programa.duracion)}</span>
+                  <span class="dato__etiqueta">meses</span>
+                </div>
+                <div class="dato">
+                  <span class="dato__valor">${propios.reduce(
+                    (total, curso) => total + Number(curso.horas || 0),
+                    0
+                  )}</span>
+                  <span class="dato__etiqueta">horas de curso</span>
+                </div>
+              </div>
+            </header>
+            ${filas}
+          </article>`;
+      })
+      .join("");
+  }
+
+  /* ------------------------------ Matrículas ------------------------------ */
+
+  function opcionesAprendices(lista) {
+    const select = $("#ma-aprendiz");
+    if (!select) return;
+    const seleccion = select.value;
+    select.innerHTML =
+      '<option value="">Seleccione un aprendiz…</option>' +
+      lista
+        .slice()
+        .sort((a, b) => a.apellidos.localeCompare(b.apellidos))
+        .map(
+          (aprendiz) =>
+            `<option value="${esc(aprendiz.id)}">${esc(
+              `${aprendiz.apellidos}, ${aprendiz.nombres} · ${aprendiz.documento}`
+            )}</option>`
+        )
+        .join("");
+    if (seleccion) select.value = seleccion;
+  }
+
+  function opcionesCursos(lista) {
+    const select = $("#ma-curso");
+    if (!select) return;
+    const seleccion = select.value;
+    select.innerHTML =
+      '<option value="">Seleccione un curso…</option>' +
+      lista
+        .map(
+          (curso) =>
+            `<option value="${esc(curso.id)}">${esc(curso.nombre)} — ${esc(
+              curso.horas
+            )} h</option>`
+        )
+        .join("");
+    if (seleccion) select.value = seleccion;
+  }
+
+  function tablaMatriculas(matriculas, aprendices, cursos) {
+    const cuerpo = $("#cuerpo-matriculas");
+    if (!cuerpo) return;
+
+    $("#resumen-matricula").textContent =
+      `${matriculas.length} ${matriculas.length === 1 ? "matrícula registrada" : "matrículas registradas"}`;
+
+    if (!matriculas.length) {
+      cuerpo.innerHTML =
+        '<tr class="fila-vacia"><td colspan="4"><strong>Sin matrículas</strong>Registra la primera con el formulario.</td></tr>';
+      return;
+    }
+
+    cuerpo.innerHTML = matriculas
+      .map((matricula) => {
+        const aprendiz = aprendices.find(
+          (item) => Number(item.id) === Number(matricula.aprendizId)
+        );
+        const curso = cursos.find((item) => Number(item.id) === Number(matricula.cursoId));
+        return `
+          <tr>
+            <td class="celda-nombre" data-etiqueta="Aprendiz">${
+              aprendiz ? esc(`${aprendiz.nombres} ${aprendiz.apellidos}`) : "Aprendiz eliminado"
+            }</td>
+            <td class="celda-ciudad" data-etiqueta="Curso">${
+              curso ? esc(curso.nombre) : "Curso no disponible"
+            }</td>
+            <td class="celda-horas" data-etiqueta="Fecha">${fecha(matricula.fechaMatricula)}</td>
+            <td data-etiqueta="Estado"><span class="insignia insignia--${esc(
+              String(matricula.estado).toLowerCase()
+            )}">${esc(matricula.estado)}</span></td>
+          </tr>`;
+      })
+      .join("");
+  }
+
+  /* --------------------------------- Notas --------------------------------- */
+
+  const UMBRAL = 3.0;
+
+  function tablaNotas(calificaciones, matriculas, aprendices, cursos) {
+    const cuerpo = $("#cuerpo-notas");
+    if (!cuerpo) return;
+
+    const registros = calificaciones.map((calificacion) => {
+      const matricula = matriculas.find(
+        (item) => Number(item.id) === Number(calificacion.matriculaId)
+      );
+      const aprendiz = matricula
+        ? aprendices.find((item) => Number(item.id) === Number(matricula.aprendizId))
+        : null;
+      const curso = matricula
+        ? cursos.find((item) => Number(item.id) === Number(matricula.cursoId))
+        : null;
+
+      return {
+        ...calificacion,
+        aprendiz: aprendiz ? `${aprendiz.nombres} ${aprendiz.apellidos}` : "Aprendiz no disponible",
+        curso: curso ? curso.nombre : "Curso no disponible",
+      };
+    });
+
+    const bajas = registros.filter((registro) => Number(registro.nota) < UMBRAL).length;
+    const promedio = registros.length
+      ? registros.reduce((total, registro) => total + Number(registro.nota), 0) / registros.length
+      : 0;
+
+    $("#resumen-notas").textContent =
+      `${registros.length} ${registros.length === 1 ? "calificación" : "calificaciones"} · ` +
+      `promedio ${promedio.toFixed(1)} · ` +
+      `${bajas} ${bajas === 1 ? "nota por debajo" : "notas por debajo"} de ${UMBRAL.toFixed(1)}`;
+
+    $("#pie-notas").textContent =
+      "Las filas resaltadas corresponden a calificaciones inferiores a 3.0.";
+
+    if (!registros.length) {
+      cuerpo.innerHTML =
+        '<tr class="fila-vacia"><td colspan="5"><strong>Sin calificaciones</strong>El servidor no tiene notas registradas.</td></tr>';
+      return;
+    }
+
+    cuerpo.innerHTML = registros
+      .map((registro) => {
+        const baja = Number(registro.nota) < UMBRAL;
+        return `
+          <tr class="${baja ? "fila-baja" : ""}">
+            <td class="celda-nombre" data-etiqueta="Aprendiz">${esc(registro.aprendiz)}</td>
+            <td class="celda-ciudad" data-etiqueta="Curso">${esc(registro.curso)}</td>
+            <td class="col-numero" data-etiqueta="Nota">
+              <span class="nota">${numero(Number(registro.nota))}<span class="nota__escala">/ 5.0</span></span>
+              ${baja ? '<span class="etiqueta-baja">Bajo 3.0</span>' : ""}
+            </td>
+            <td class="celda-observacion" data-etiqueta="Observación">${esc(registro.observacion || "Sin observación")}</td>
+            <td class="celda-horas" data-etiqueta="Fecha">${fecha(registro.fecha)}</td>
+          </tr>`;
+      })
+      .join("");
+  }
+
+  /* ----------------------------- Formularios ----------------------------- */
+
+  function abrirFormulario() {
+    const panel = $("#panel-formulario");
+    panel.hidden = false;
+    $("#btn-abrir-formulario").setAttribute("aria-expanded", "true");
+    $("#ap-documento").focus();
+  }
+
+  function cerrarFormulario() {
+    const panel = $("#panel-formulario");
+    const estabaAbierto = !panel.hidden;
+    panel.hidden = true;
+    $("#btn-abrir-formulario").setAttribute("aria-expanded", "false");
+    $("#form-aprendiz").reset();
+    limpiarErrores("form-aprendiz");
+    // El foco vuelve a quien abrió el panel para no perderlo en el documento.
+    if (estabaAbierto) $("#btn-abrir-formulario").focus();
+  }
+
+  function limpiarErrores(idFormulario) {
+    $$(`#${idFormulario} .campo`).forEach((campo) => {
+      campo.classList.remove("campo--error");
+      const error = $(".campo__error", campo);
+      if (error) error.textContent = "";
+    });
+  }
+
+  /**
+   * Muestra los errores de validación bajo cada campo.
+   * @param {string} idFormulario
+   * @param {Record<string, string>} errores  nombre del campo -> mensaje
+   */
+  function erroresFormulario(idFormulario, errores) {
+    limpiarErrores(idFormulario);
+    let primero = null;
+
+    Object.entries(errores).forEach(([campo, texto]) => {
+      const input = $(`#${idFormulario} [name="${campo}"]`);
+      const contenedor = input ? input.closest(".campo") : null;
+      if (!contenedor) return;
+      contenedor.classList.add("campo--error");
+      const salida = $(".campo__error", contenedor);
+      if (salida) salida.textContent = texto;
+      if (!primero) primero = input;
+    });
+
+    if (primero) primero.focus();
+  }
+
+  function botonOcupado(boton, ocupado, textoOcupado) {
+    if (!boton) return;
+    if (ocupado) {
+      boton.dataset.textoOriginal = boton.textContent.trim();
+      boton.disabled = true;
+      boton.textContent = textoOcupado;
+    } else {
+      boton.disabled = false;
+      if (boton.dataset.textoOriginal) boton.textContent = boton.dataset.textoOriginal;
+    }
+  }
+
+  /* -------------------------------- Vistas -------------------------------- */
+
+  function cambiarVista(nombre) {
+    $$("[data-vista-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.vistaPanel !== nombre;
+    });
+
+    $$(".riel__item").forEach((item) => {
+      if (item.dataset.vista === nombre) {
+        item.setAttribute("aria-current", "page");
+      } else {
+        item.removeAttribute("aria-current");
+      }
+    });
+
+    $("#contenido").focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resultadoPrueba404(tipo, contenido) {
+    const salida = $("#resultado-404");
+    if (!salida) return;
+    salida.dataset.tipo = tipo;
+    salida.innerHTML = contenido;
+  }
+
   global.UI = {
     conexion,
     mensaje,
@@ -274,7 +592,19 @@
     aprendicesCargando,
     tablaAprendices,
     filtrarAprendices,
+    oferta,
+    opcionesAprendices,
+    opcionesCursos,
+    tablaMatriculas,
+    tablaNotas,
+    abrirFormulario,
+    cerrarFormulario,
     pedirConfirmacionEliminacion,
     cancelarConfirmacion,
+    limpiarErrores,
+    erroresFormulario,
+    botonOcupado,
+    cambiarVista,
+    resultadoPrueba404,
   };
 })(window);
