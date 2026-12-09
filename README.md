@@ -295,6 +295,7 @@ entrega final.
 | `docs/readme` | `docs` | `README.md` y capturas de evidencia en `docs/capturas/` |
 | `fix/feedback-get` | `fix` | Retroalimentación visual `200 OK` en las consultas `GET` de las vistas |
 | `docs/evidencias-consola` | `docs` | Capturas de consola del servidor (`15-consola-servidor.png`) y persistencia en `db.json` (`16-persistencia-db.png`) |
+| `fix/concurrencia-botones` | `fix` | Restauración correcta del texto en `botonOcupado` y bloqueo de doble clic en acciones `PATCH`/`DELETE`/`POST` |
 
 Patrón seguido en cada bloque:
 
