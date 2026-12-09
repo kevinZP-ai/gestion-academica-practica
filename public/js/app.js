@@ -347,16 +347,14 @@
   async function probarRecursoInexistente() {
     try {
       const respuesta = await Api.diagnostico.recursoInexistente(9999);
-      UI.resultadoPrueba404(
-        "ok",
-        `<strong>Respuesta inesperada</strong>El servidor respondió ${respuesta.estado}. El aprendiz 9999 existe en la base de datos.`
+      UI.mensaje(
+        "exito",
+        "Respuesta inesperada",
+        ` El servidor respondió ${respuesta.estado}. El aprendiz 9999 existe en la base de datos.`,
+        respuesta.estado
       );
     } catch (error) {
       if (error instanceof Api.ErrorHttp && error.estado === 404) {
-        UI.resultadoPrueba404(
-          "error",
-          `<strong>404 Not Found</strong>El servidor no encontró el aprendiz 9999. La aplicación capturó el error, informó al usuario y mantuvo la vista actual sin bloquearse.`
-        );
         UI.mensaje(
           "error",
           "Recurso no encontrado",
@@ -364,10 +362,6 @@
           404
         );
       } else {
-        UI.resultadoPrueba404(
-          "error",
-          `<strong>No fue posible completar la prueba</strong>${error.message}`
-        );
         reportarError(error, "completar la prueba de error");
       }
     }
@@ -422,9 +416,6 @@
 
     document
       .querySelector("#btn-probar-404")
-      .addEventListener("click", probarRecursoInexistente);
-    document
-      .querySelector("#btn-404-panel")
       .addEventListener("click", probarRecursoInexistente);
 
     window.addEventListener("online", comprobarConexion);

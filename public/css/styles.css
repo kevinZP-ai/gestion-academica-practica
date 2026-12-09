@@ -1136,12 +1136,11 @@ body::-webkit-scrollbar-track {
 /* ---------- 13. Protocolo ---------- */
 .protocolo {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 760px);
   gap: 24px;
   padding: 24px 32px 0;
 }
 
-.prueba,
 .codigos {
   padding: 22px 24px;
   background: var(--papel);
@@ -1149,54 +1148,9 @@ body::-webkit-scrollbar-track {
   border-radius: var(--radio-l);
 }
 
-.prueba h2,
 .codigos h2 {
   font-size: 18px;
   margin-bottom: 10px;
-}
-
-.prueba p {
-  font-size: 13.5px;
-  color: var(--tinta-media);
-  max-width: 46ch;
-}
-
-.prueba .btn {
-  margin-top: 16px;
-}
-
-.prueba__resultado {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border: 1px dashed var(--linea-fuerte);
-  border-radius: var(--radio-m);
-  font-size: 13px;
-  color: var(--tinta-media);
-  background: var(--fondo);
-}
-
-.prueba__resultado:empty {
-  display: none;
-}
-
-.prueba__resultado[data-tipo="error"] {
-  background: var(--rojo-tenue);
-  border-color: #eec4be;
-  border-style: solid;
-  color: #7a1c15;
-}
-
-.prueba__resultado[data-tipo="error"] strong {
-  display: block;
-  margin-bottom: 2px;
-  font-size: 13.5px;
-}
-
-.prueba__resultado[data-tipo="ok"] {
-  background: var(--verde-tenue);
-  border-color: #c6e6ac;
-  border-style: solid;
-  color: var(--verde-profundo);
 }
 
 .codigos__lista {
