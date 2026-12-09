@@ -42,11 +42,19 @@
     }
   }
 
-  async function cargarAprendices() {
+  async function cargarAprendices(notificar = true) {
     UI.aprendicesCargando();
     try {
-      const { datos } = await Api.aprendices.listar();
+      const { datos, estado } = await Api.aprendices.listar();
       UI.tablaAprendices(datos);
+      if (notificar) {
+        UI.mensaje(
+          "exito",
+          "Aprendices consultados",
+          ` Se cargaron ${datos.length} ${datos.length === 1 ? "registro" : "registros"} desde la API.`,
+          estado
+        );
+      }
     } catch (error) {
       UI.tablaAprendices([]);
       reportarError(error, "consultar los aprendices");
@@ -61,12 +69,18 @@
         Api.instructores.listar(),
       ]);
       UI.oferta(programas.datos, cursos.datos, instructores.datos);
+      UI.mensaje(
+        "exito",
+        "Oferta académica consultada",
+        ` ${programas.datos.length} programas y ${cursos.datos.length} cursos cargados.`,
+        cursos.estado
+      );
     } catch (error) {
       reportarError(error, "consultar la oferta académica");
     }
   }
 
-  async function cargarMatriculas() {
+  async function cargarMatriculas(notificar = true) {
     try {
       const [matriculas, aprendices, cursos] = await Promise.all([
         Api.matriculas.listar(),
@@ -76,6 +90,14 @@
       UI.opcionesAprendices(aprendices.datos);
       UI.opcionesCursos(cursos.datos);
       UI.tablaMatriculas(matriculas.datos, aprendices.datos, cursos.datos);
+      if (notificar) {
+        UI.mensaje(
+          "exito",
+          "Matrículas consultadas",
+          ` Se cargaron ${matriculas.datos.length} ${matriculas.datos.length === 1 ? "matrícula" : "matrículas"} registradas.`,
+          matriculas.estado
+        );
+      }
     } catch (error) {
       reportarError(error, "consultar las matrículas");
     }
@@ -94,6 +116,12 @@
         matriculas.datos,
         aprendices.datos,
         cursos.datos
+      );
+      UI.mensaje(
+        "exito",
+        "Historial de notas consultado",
+        ` Se cargaron ${calificaciones.datos.length} ${calificaciones.datos.length === 1 ? "calificación" : "calificaciones"} registradas.`,
+        calificaciones.estado
       );
     } catch (error) {
       reportarError(error, "consultar las calificaciones");
@@ -196,7 +224,7 @@
         ` ${creado.datos.nombres} ${creado.datos.apellidos} quedó guardado con el documento ${creado.datos.documento}.`,
         creado.estado
       );
-      await cargarAprendices();
+      await cargarAprendices(false);
     } catch (error) {
       reportarError(error, "registrar el aprendiz");
     } finally {
@@ -214,7 +242,7 @@
         ` El aprendiz ${respuesta.datos.nombres} ${respuesta.datos.apellidos} ahora está ${nuevoEstado.toLowerCase()}.`,
         respuesta.estado
       );
-      await cargarAprendices();
+      await cargarAprendices(false);
     } catch (error) {
       reportarError(error, "cambiar el estado del aprendiz");
     }
@@ -230,7 +258,7 @@
         ` El registro con documento ${documento} se borró de db.json.`,
         respuesta.estado
       );
-      await cargarAprendices();
+      await cargarAprendices(false);
     } catch (error) {
       reportarError(error, "eliminar el aprendiz");
     }
@@ -297,7 +325,7 @@
         ` Se creó la matrícula ${creada.datos.id} con estado ${creada.datos.estado}.`,
         creada.estado
       );
-      await cargarMatriculas();
+      await cargarMatriculas(false);
     } catch (error) {
       reportarError(error, "registrar la matrícula");
     } finally {
