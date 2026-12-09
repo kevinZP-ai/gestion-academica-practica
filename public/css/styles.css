@@ -335,6 +335,10 @@ body::-webkit-scrollbar-track {
   background: rgba(15, 31, 11, 0.08);
 }
 
+.btn--sello__corto {
+  display: none;
+}
+
 .btn--ancho {
   width: 100%;
   margin-top: 4px;
@@ -1510,33 +1514,105 @@ body::-webkit-scrollbar-track {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --topbar: 54px;
+  }
+
   body {
     font-size: 14.5px;
   }
 
   .topbar {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 9px;
-    height: auto;
-    padding: 10px 14px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: var(--topbar);
+    padding: 0 12px;
+  }
+
+  .marca {
+    gap: 8px;
+  }
+
+  .marca__sello {
+    width: 28px;
+    height: 28px;
+  }
+
+  .marca__texto strong {
+    font-size: 14.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .topbar__acciones {
-    justify-content: space-between;
     gap: 10px;
+    flex: none;
   }
 
   .conexion #estado-api-texto {
-    display: inline;
-    font-size: 12px;
+    display: none;
   }
 
   .btn--sello {
     min-height: 30px;
     padding: 5px 10px;
     font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .btn--sello__largo {
+    display: none;
+  }
+
+  .btn--sello__corto {
+    display: inline;
+  }
+
+  /* Barra de navegación fija inferior tipo app: las 5 vistas caben sin scroll horizontal. */
+  .riel {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--linea);
+    border-bottom: 0;
+    box-shadow: 0 -4px 16px rgba(22, 32, 26, 0.06);
+    overflow-x: visible;
+  }
+
+  .riel__nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .riel__item {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .riel__item svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .contenido {
+    padding-bottom: 92px;
   }
 
   /* Todas las tablas (aprendices, oferta, matrícula y notas) se leen como fichas en pantalla angosta. */
@@ -1902,8 +1978,24 @@ body::-webkit-scrollbar-track {
 
   .mensajes {
     right: 12px;
-    bottom: 12px;
-    width: calc(100vw - 24px);
+    left: 12px;
+    bottom: 72px;
+    width: auto;
+    gap: 6px;
+  }
+
+  .mensajes .mensaje {
+    padding: 9px 11px;
+    gap: 8px;
+  }
+
+  .mensajes .mensaje:not(:last-child) {
+    display: none;
+  }
+
+  .mensajes .mensaje__texto,
+  .mensajes .mensaje__texto strong {
+    font-size: 12.5px;
   }
 
   .codigos__lista > div {
