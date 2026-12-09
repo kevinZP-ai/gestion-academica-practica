@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gestión Académica · SENA</title>
   <meta name="description" content="Aplicación de cliente para la gestión académica de aprendices, oferta, matrículas y calificaciones sobre una API REST simulada.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2339A900'/%3E%3Cpath d='M8 22V10h3.2l4.6 7.4V10H19v12h-3.2l-4.6-7.4V22H8Z' fill='%230F1F0B'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2442'/%3E%3Cpath d='M8 22V10h3.2l4.6 7.4V10H19v12h-3.2l-4.6-7.4V22H8Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/fuentes.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -14,14 +14,13 @@
 
   <header class="topbar">
     <div class="marca">
-      <svg class="marca__sello" viewBox="0 0 40 40" role="img" aria-label="SENA">
-        <rect x="0.5" y="0.5" width="39" height="39" rx="8" fill="#0F1F0B"/>
-        <path d="M11 13h3M11 20h3M11 27h3" stroke="#39A900" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M18 13h11M18 20h11M18 27h7" stroke="#39A900" stroke-width="2.8" stroke-linecap="round" opacity=".5"/>
+      <svg class="marca__sello" viewBox="0 0 40 40" role="img" aria-label="Gestión Académica">
+        <rect x="0.5" y="0.5" width="39" height="39" rx="8" fill="#1D4ED8"/>
+        <path d="M11 13h3M11 20h3M11 27h3" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M18 13h11M18 20h11M18 27h7" stroke="#BFDBFE" stroke-width="2.8" stroke-linecap="round"/>
       </svg>
       <span class="marca__texto">
         <strong>Gestión Académica</strong>
-        <span>Centro de Formación · ADSO</span>
       </span>
     </div>
 
@@ -30,8 +29,9 @@
         <span class="conexion__punto" aria-hidden="true"></span>
         <span id="estado-api-texto">Conectando con la API…</span>
       </p>
-      <button type="button" class="btn btn--sello" id="btn-probar-404">
-        Probar recurso inexistente
+      <button type="button" class="btn btn--sello" id="btn-probar-404" aria-label="Probar recurso inexistente (error 404)">
+        <span class="btn--sello__largo">Probar recurso inexistente</span>
+        <span class="btn--sello__corto" aria-hidden="true">Probar 404</span>
       </button>
     </div>
   </header>
@@ -60,16 +60,6 @@
           <span>Protocolo HTTP</span>
         </button>
       </nav>
-
-      <section class="registro" aria-labelledby="registro-titulo">
-        <div class="registro__cabecera">
-          <h2 id="registro-titulo">Actividad reciente</h2>
-          <span class="registro__cuenta" id="registro-cuenta">0</span>
-        </div>
-        <ol class="registro__lista" id="registro-lista">
-          <li class="registro__vacio">Aún no hay peticiones registradas.</li>
-        </ol>
-      </section>
     </aside>
 
     <main class="contenido" id="contenido" tabindex="-1">
@@ -300,19 +290,6 @@
         </div>
 
         <div class="protocolo">
-          <article class="prueba">
-            <h2>Prueba controlada de error</h2>
-            <p>
-              Se solicita un documento que no existe (<code>GET /aprendices/9999</code>).
-              El servidor debe responder <strong>404 Not Found</strong> y la aplicación debe
-              informarlo sin bloquearse ni dejar la tabla vacía.
-            </p>
-            <button type="button" class="btn btn--principal" id="btn-404-panel">
-              Consultar aprendiz inexistente
-            </button>
-            <p class="prueba__resultado" id="resultado-404" role="status"></p>
-          </article>
-
           <article class="codigos">
             <h2>Códigos que maneja el cliente</h2>
             <dl class="codigos__lista">

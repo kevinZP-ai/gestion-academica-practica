@@ -100,50 +100,10 @@
     aviso.addEventListener("animationend", () => aviso.remove(), { once: true });
   }
 
-  /* ------------------------- Registro de actividad ------------------------- */
+  /* ------------------------------ Aprendices ------------------------------ */
 
-  let totalPeticiones = 0;
   let listaAprendicesActual = [];
   let filtroAprendices = "";
-
-  function registrarActividad(registro) {
-    const lista = $("#registro-lista");
-    if (!lista) return;
-
-    totalPeticiones += 1;
-    $("#registro-cuenta").textContent = String(totalPeticiones);
-
-    const vacio = $(".registro__vacio", lista);
-    if (vacio) vacio.remove();
-
-    const fila = document.createElement("li");
-    fila.className = "registro__fila";
-
-    const metodo = document.createElement("span");
-    metodo.className = "registro__metodo";
-    metodo.textContent = registro.metodo;
-
-    const ruta = document.createElement("span");
-    ruta.className = "registro__ruta";
-    ruta.textContent = registro.ruta;
-    ruta.title = registro.ruta;
-
-    const sello = document.createElement("span");
-    const codigo = Number(registro.estado);
-    sello.className = `sello ${
-      registro.ok ? "sello--ok" : codigo ? "sello--error" : "sello--neutro"
-    }`;
-    sello.textContent = codigo ? String(codigo) : "sin red";
-
-    fila.append(metodo, ruta, sello);
-    lista.prepend(fila);
-
-    while (lista.children.length > 30) {
-      lista.lastElementChild.remove();
-    }
-  }
-
-  /* ------------------------------ Aprendices ------------------------------ */
 
   function resumenAprendices(lista) {
     const activos = lista.filter((aprendiz) => aprendiz.estado === "Activo").length;
@@ -308,16 +268,16 @@
                       );
                       return `
                         <tr>
-                          <td>
+                          <td data-etiqueta="Curso">
                             <span class="celda-nombre">${esc(curso.nombre)}</span>
                             <span class="curso__descripcion">${esc(curso.descripcion || "")}</span>
                           </td>
-                          <td class="celda-ciudad">${
+                          <td class="celda-ciudad" data-etiqueta="Instructor">${
                             instructor ? esc(`${instructor.nombres} ${instructor.apellidos}`) : "Sin asignar"
                           }</td>
-                          <td class="celda-horas"><strong>${esc(curso.horas)}</strong> horas<span>totales</span></td>
-                          <td class="celda-horas"><strong>${esc(curso.intensidadHoraria ?? "—")}</strong> h/semana<span>presencial</span></td>
-                          <td><span class="insignia insignia--${
+                          <td class="celda-horas" data-etiqueta="Duración"><strong>${esc(curso.horas)}</strong> horas<span>totales</span></td>
+                          <td class="celda-horas" data-etiqueta="Intensidad"><strong>${esc(curso.intensidadHoraria ?? "—")}</strong> h/semana<span>presencial</span></td>
+                          <td data-etiqueta="Estado"><span class="insignia insignia--${
                             curso.estado === "Disponible" ? "activo" : "inactivo"
                           }">${esc(curso.estado)}</span></td>
                         </tr>`;
@@ -584,17 +544,9 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function resultadoPrueba404(tipo, contenido) {
-    const salida = $("#resultado-404");
-    if (!salida) return;
-    salida.dataset.tipo = tipo;
-    salida.innerHTML = contenido;
-  }
-
   global.UI = {
     conexion,
     mensaje,
-    registrarActividad,
     aprendicesCargando,
     tablaAprendices,
     filtrarAprendices,
@@ -611,6 +563,5 @@
     erroresFormulario,
     botonOcupado,
     cambiarVista,
-    resultadoPrueba404,
   };
 })(window);
