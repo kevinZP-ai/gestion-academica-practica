@@ -116,7 +116,7 @@ calificaciones se asocian a una matrícula.
 | --- | --- | --- |
 | Consulta | `GET /aprendices` | Tabla con documento, nombre completo, ciudad y estado |
 | Búsqueda | *Filtro local* | Filtra la planilla ya cargada por documento, nombres o apellidos, sin tildes y sin repetir la consulta |
-| Registro | `GET /aprendices?documento=…` + `POST /aprendices` | Verifica duplicado **antes** de enviar el `POST` |
+| Registro | `GET /aprendices?documento=…` + `POST /aprendices` | Valida campos, edad mínima de **14 años cumplidos** (normativa SENA, sin tope máximo de edad) y verifica documento duplicado **antes** de enviar el `POST` |
 | Actualización de estado | `PATCH /aprendices/:id` | Alterna entre `Activo` e `Inactivo` |
 | Eliminación | `DELETE /aprendices/:id` | Confirmación en la misma fila antes de borrar |
 
@@ -296,6 +296,7 @@ entrega final.
 | `refactor/protocolo-codigos` | `refactor` | Simplificación de Protocolo HTTP conservando la tabla de códigos (`200`, `201`, `404`, `500`) |
 | `style/paleta-azul-marino` | `style` | Renovación a la paleta Académico Azul Marino (`#0F2442`, `#1D4ED8`, `#F8FAFC`) con contraste AA+ |
 | `docs/actualizar-cambios-ui` | `docs` | Actualización del `README.md` con los cambios de interfaz y el registro de ramas |
+| `feat/validacion-edad` | `feat` | Validación dinámica de edad mínima (14 años cumplidos según normativa SENA) y referencias en `README.md` |
 
 Patrón seguido en cada bloque:
 
@@ -326,6 +327,23 @@ y cada integración queda registrada en la pestaña de **Pull Requests**.
   tabulares. La aplicación no depende de un CDN para verse correctamente.
 - **`json-server` 0.17.x**: genera identificadores numéricos incrementales, lo que hace
   verificable la respuesta `404` sobre un `id` inexistente.
+- **Restricción de edad basada en normativa SENA**: el formulario de registro calcula la edad
+  exacta en calendario local (año, mes y día) y exige al menos **14 años cumplidos**, fijando
+  dinámicamente `max` en `#ap-fecha` al iniciar la aplicación. No se restringe una edad máxima
+  (acorde con el SENA); el atributo `min="1900-01-01"` actúa únicamente como control técnico de
+  validez de fecha.
+
+### Referencias normativas (SENA)
+
+- **Acuerdo 009 de 2024 — Reglamento del Aprendiz SENA** y disposiciones de ingreso a la
+  Formación Profesional Integral compiladas en el **Normograma SENA**
+  (https://normograma.sena.edu.co/) y el portal institucional (https://www.sena.edu.co/):
+  - **Edad mínima general de ingreso:** **14 años cumplidos** para los programas de formación
+    profesional integral (algunas convocatorias presenciales o diseños curriculares específicos
+    pueden exigir 16 años, y los menores de 18 años requieren autorización de acudiente para
+    formalizar matrícula y etapa productiva).
+  - **Edad máxima:** el SENA **no establece límite de edad máxima** para sus programas de
+    formación.
 
 ---
 
