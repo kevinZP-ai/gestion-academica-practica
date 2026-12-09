@@ -149,7 +149,7 @@ Cada operación muestra un aviso con el código HTTP que devolvió el servidor:
 | --- | --- | --- |
 | `200 OK` | Consultas, `PATCH` y `DELETE` | Aviso verde con el detalle de la operación |
 | `201 Created` | `POST` de aprendiz o matrícula | Aviso verde con el identificador creado |
-| `404 Not Found` | Recurso inexistente | Aviso rojo y mensaje dentro de la vista, sin bloquear la aplicación |
+| `404 Not Found` | Recurso inexistente | Aviso rojo con el detalle del error, sin bloquear la aplicación |
 | `500 Server Error` | Falla del servidor | Aviso rojo con opción de reintentar |
 | Sin conexión | `json-server` detenido | Indicador «Sin conexión con la API» en la barra superior |
 
@@ -223,7 +223,7 @@ El filtro trabaja sobre los registros ya cargados y compara sin tildes: «perez�
 
 ### Vista móvil
 
-Las tres tablas se convierten en fichas con la etiqueta de cada columna; el historial de
+Las tablas se convierten en fichas con la etiqueta de cada columna; el historial de
 matrículas conserva aprendiz, curso, fecha y estado sin desplazamiento horizontal:
 
 | Aprendices | Matrículas | Notas |
@@ -297,6 +297,7 @@ entrega final.
 | `style/paleta-azul-marino` | `style` | Renovación a la paleta Académico Azul Marino (`#0F2442`, `#1D4ED8`, `#F8FAFC`) con contraste AA+ |
 | `docs/actualizar-cambios-ui` | `docs` | Actualización del `README.md` con los cambios de interfaz y el registro de ramas |
 | `feat/validacion-edad` | `feat` | Validación dinámica de edad mínima (14 años cumplidos según normativa SENA) y referencias en `README.md` |
+| `docs/actualizar-capturas` | `docs` | Actualización de las 14 capturas de interfaz al diseño Académico Azul Marino y retiro de `00-registro-actividad.png` |
 
 Patrón seguido en cada bloque:
 
