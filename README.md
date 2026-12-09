@@ -155,14 +155,11 @@ Cada operación muestra un aviso con el código HTTP que devolvió el servidor:
 
 ### Prueba controlada del 404
 
-El botón **«Probar recurso inexistente»**, disponible en la barra superior y en la vista
-**Protocolo HTTP**, ejecuta `GET /aprendices/9999`. El servidor responde `404`, la capa de
-servicio lanza `ErrorHttp`, la interfaz captura el error y lo informa sin romper la vista:
+El botón **«Probar recurso inexistente»**, disponible en la barra superior, ejecuta
+`GET /aprendices/9999`. El servidor responde `404`, la capa de servicio lanza `ErrorHttp`, la
+interfaz captura el error y lo informa sin romper la vista:
 
 ![Prueba controlada del 404](docs/capturas/09-protocolo-404.png)
-
-La vista **Protocolo HTTP** incluye además un registro de actividad que muestra método, ruta y
-código de cada petición realizada durante la sesión.
 
 ---
 
@@ -171,11 +168,9 @@ código de cada petición realizada durante la sesión.
 ### Cliente y API en ejecución simultánea
 
 Un único proceso sirve el cliente y registra cada petición en la consola de `json-server`, mientras
-la interfaz refleja el mismo tráfico en la barra lateral con método, ruta y código de respuesta:
+la interfaz muestra los avisos dinámicos con el código de respuesta devuelto por el servidor:
 
-| Cliente en el navegador | Registro de actividad HTTP |
-| --- | --- |
-| ![Cliente de gestión académica](docs/capturas/01-aprendices.png) | ![Registro de actividad HTTP](docs/capturas/00-registro-actividad.png) |
+![Cliente de gestión académica](docs/capturas/01-aprendices.png)
 
 Captura real de la consola del servidor (`npm start`) registrando las consultas `GET 200`, la
 validación previa de documento, el ciclo CRUD (`POST 201`, `PATCH 200`, `DELETE 200`) y la prueba
@@ -296,6 +291,11 @@ entrega final.
 | `fix/feedback-get` | `fix` | Retroalimentación visual `200 OK` en las consultas `GET` de las vistas |
 | `docs/evidencias-consola` | `docs` | Capturas de consola del servidor (`15-consola-servidor.png`) y persistencia en `db.json` (`16-persistencia-db.png`) |
 | `fix/concurrencia-botones` | `fix` | Restauración correcta del texto en `botonOcupado` y bloqueo de doble clic en acciones `PATCH`/`DELETE`/`POST` |
+| `fix/responsive-movil` | `fix` | Tarjetas móviles en Oferta académica, barra inferior fija de 5 vistas, cabecera `54px`, tope de 1 toast y `<select>` limpio |
+| `refactor/limpiar-actividad` | `refactor` | Retiro del panel lateral de actividad reciente conservando los avisos flotantes HTTP |
+| `refactor/protocolo-codigos` | `refactor` | Simplificación de Protocolo HTTP conservando la tabla de códigos (`200`, `201`, `404`, `500`) |
+| `style/paleta-azul-marino` | `style` | Renovación a la paleta Académico Azul Marino (`#0F2442`, `#1D4ED8`, `#F8FAFC`) con contraste AA+ |
+| `docs/actualizar-cambios-ui` | `docs` | Actualización del `README.md` con los cambios de interfaz y el registro de ramas |
 
 Patrón seguido en cada bloque:
 
