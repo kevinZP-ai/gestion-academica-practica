@@ -549,13 +549,19 @@
 
   function botonOcupado(boton, ocupado, textoOcupado) {
     if (!boton) return;
+    const objetivo = $("span", boton) || boton;
     if (ocupado) {
-      boton.dataset.textoOriginal = boton.textContent.trim();
+      if (!boton.dataset.textoOriginal) {
+        boton.dataset.textoOriginal = objetivo.textContent.trim();
+      }
       boton.disabled = true;
-      boton.textContent = textoOcupado;
+      objetivo.textContent = textoOcupado;
     } else {
       boton.disabled = false;
-      if (boton.dataset.textoOriginal) boton.textContent = boton.dataset.textoOriginal;
+      if (boton.dataset.textoOriginal) {
+        objetivo.textContent = boton.dataset.textoOriginal;
+        delete boton.dataset.textoOriginal;
+      }
     }
   }
 

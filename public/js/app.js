@@ -179,6 +179,7 @@
     evento.preventDefault();
     const formulario = evento.currentTarget;
     const boton = document.querySelector("#btn-guardar-aprendiz");
+    if (boton && boton.disabled) return;
     const { limpio, errores } = leerFormularioAprendiz(formulario);
 
     UI.limpiarErrores("form-aprendiz");
@@ -232,8 +233,10 @@
     }
   }
 
-  async function alternarEstado(id, estadoActual) {
+  async function alternarEstado(id, estadoActual, boton) {
+    if (boton && boton.disabled) return;
     const nuevoEstado = estadoActual === "Activo" ? "Inactivo" : "Activo";
+    UI.botonOcupado(boton, true, "Actualizando…");
     try {
       const respuesta = await Api.aprendices.cambiarEstado(id, nuevoEstado);
       UI.mensaje(
@@ -245,10 +248,13 @@
       await cargarAprendices(false);
     } catch (error) {
       reportarError(error, "cambiar el estado del aprendiz");
+    } finally {
+      UI.botonOcupado(boton, false);
     }
   }
 
   async function eliminarAprendiz(id, documento, boton) {
+    if (boton && boton.disabled) return;
     try {
       UI.botonOcupado(boton, true, "Eliminando…");
       const respuesta = await Api.aprendices.eliminar(id);
@@ -261,6 +267,8 @@
       await cargarAprendices(false);
     } catch (error) {
       reportarError(error, "eliminar el aprendiz");
+    } finally {
+      UI.botonOcupado(boton, false);
     }
   }
 
@@ -270,6 +278,7 @@
     evento.preventDefault();
     const formulario = evento.currentTarget;
     const boton = document.querySelector("#btn-guardar-matricula");
+    if (boton && boton.disabled) return;
     const datos = Object.fromEntries(new FormData(formulario).entries());
 
     const errores = {};
@@ -405,7 +414,7 @@
 
       const { accion, id, estado, documento } = boton.dataset;
 
-      if (accion === "alternar") alternarEstado(id, estado);
+      if (accion === "alternar") alternarEstado(id, estado, boton);
       if (accion === "eliminar") UI.pedirConfirmacionEliminacion(id, documento);
       if (accion === "cancelar-eliminar") UI.cancelarConfirmacion();
       if (accion === "confirmar-eliminar") eliminarAprendiz(id, documento, boton);
