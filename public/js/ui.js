@@ -544,13 +544,6 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function resultadoPrueba404(tipo, contenido) {
-    const salida = $("#resultado-404");
-    if (!salida) return;
-    salida.dataset.tipo = tipo;
-    salida.innerHTML = contenido;
-  }
-
   global.UI = {
     conexion,
     mensaje,
@@ -570,6 +563,5 @@
     erroresFormulario,
     botonOcupado,
     cambiarVista,
-    resultadoPrueba404,
   };
 })(window);
